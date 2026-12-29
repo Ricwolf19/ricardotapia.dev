@@ -36,5 +36,17 @@ export const espau: Project = {
   },
   startDate: "2024-09",
   tags: ["platform", "nextjs", "postgresql", "authjs", "healthcare"],
-  technologies: techList("next", "typescript", "tailwind", "postgres", "authjs", "node"),
+  technologies: techList(
+    "next",
+    "react",
+    "typescript",
+    "tailwind",
+    "reactHookForm",
+    "zod",
+    "node",
+    "postgres",
+    "authjs",
+    "vercel",
+    "githubActions",
+  ),
 };

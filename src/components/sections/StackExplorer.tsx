@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 interface StackItem {
   slug: string;
   name: string;
-  url?: string;
+  url: string;
   color?: string;
   /** Rendered on the server, so no logo ships as JavaScript. */
   icon: ReactNode;

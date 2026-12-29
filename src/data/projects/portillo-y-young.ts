@@ -35,5 +35,13 @@ export const portilloYYoung: Project = {
   },
   startDate: "2024-11",
   tags: ["marketing", "multilingual", "nextjs"],
-  technologies: techList("next", "react", "typescript", "tailwind", "resend"),
+  technologies: techList(
+    "next",
+    "react",
+    "typescript",
+    "tailwind",
+    "reactHookForm",
+    "zod",
+    "resend",
+  ),
 };

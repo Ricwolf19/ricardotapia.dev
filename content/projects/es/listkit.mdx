@@ -24,7 +24,7 @@ const adapter = serverActionAdapter<Product>(async (query) => {
 Características clave:
 
 - Responsive por defecto (alterna entre tabla y tarjetas según el tamaño de pantalla).
-- Filtros avanzados (`text`, `select`, `multi-select`, `date-range`, `number-range`, `boolean`) validados con Zod y sincronizados con la URL.
+- Filtros avanzados (`text`, `select`, `multi-select`, `date-range`, `number-range`, `boolean`) validados y sincronizados con la URL.
 - Exportación CSV idéntica byte a byte, verificada en CI contra MongoDB y PostgreSQL reales.
 - Internacionalización en español e inglés integrada.
 - Ordenamiento de columnas, caché integrada (stale-while-revalidate) o inyección de TanStack Query.

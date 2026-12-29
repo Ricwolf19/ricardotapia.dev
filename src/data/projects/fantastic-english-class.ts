@@ -35,5 +35,14 @@ export const fantasticEnglishClass: Project = {
   },
   startDate: "2026-07",
   tags: ["marketing", "nextjs", "seo", "i18n"],
-  technologies: techList("next", "react", "typescript", "tailwind", "radix"),
+  technologies: techList(
+    "next",
+    "react",
+    "typescript",
+    "tailwind",
+    "radix",
+    "resend",
+    "vercel",
+    "githubActions",
+  ),
 };

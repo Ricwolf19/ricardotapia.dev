@@ -35,5 +35,16 @@ export const increscendo: Project = {
   },
   startDate: "2025-01",
   tags: ["marketing", "eventos", "nextjs", "postgresql"],
-  technologies: techList("next", "typescript", "tailwind", "postgres", "authjs", "awsS3", "resend"),
+  technologies: techList(
+    "next",
+    "react",
+    "typescript",
+    "tailwind",
+    "reactHookForm",
+    "zod",
+    "postgres",
+    "authjs",
+    "backblaze",
+    "resend",
+  ),
 };

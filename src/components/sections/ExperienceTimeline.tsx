@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { experiences } from "@/data/experience";
 import { localize } from "@/lib/localize";
+import { TechBadges } from "@/components/sections/TechBadges";
 import { Badge } from "@/components/ui/Badge";
 import { formatDateRange } from "@/lib/utils";
 
@@ -66,11 +67,7 @@ export const ExperienceTimeline = () => {
               />
             )}
 
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {exp.technologies.map((tech) => (
-                <Badge key={tech.slug}>{tech.name}</Badge>
-              ))}
-            </div>
+            <TechBadges technologies={exp.technologies} className="mt-3" />
           </li>
         );
       })}

@@ -18,4 +18,30 @@ describe("techUsage", () => {
   it("claims nothing for an unknown technology", () => {
     expect(techUsage("nope", "en")).toEqual({ projects: [], companies: [] });
   });
+
+  it("shows the shared React stack on every PibyteLabs and CorpFiscal app platform", () => {
+    const shared = [
+      "react",
+      "typescript",
+      "vite",
+      "tailwind",
+      "react-router",
+      "tanstack-query",
+      "zustand",
+      "react-hook-form",
+      "zod",
+    ];
+    for (const slug of shared) {
+      const { projects, companies } = techUsage(slug, "en");
+      expect(
+        projects.map((p) => p.slug),
+        slug,
+      ).toEqual(expect.arrayContaining(["facturalandia", "corporativo-fiscal", "cafe-combate"]));
+      expect(companies, slug).toEqual(expect.arrayContaining(["CorpFiscal", "PibyteLabs"]));
+    }
+  });
+
+  it("credits a company with what its projects use", () => {
+    expect(techUsage("backblaze", "en").companies).toEqual(["PibyteLabs"]);
+  });
 });

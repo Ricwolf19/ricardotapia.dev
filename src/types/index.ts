@@ -22,7 +22,7 @@ export type ProjectCategory =
 export interface Technology {
   name: string;
   slug: string;
-  url?: string;
+  url: string; // Official site or reference, linked wherever the name is shown
 }
 
 // ============================================

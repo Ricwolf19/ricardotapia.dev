@@ -13,6 +13,7 @@ import { MdxBody } from "@/components/mdx/MdxBody";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { Section } from "@/components/layout/Section";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { TechBadges } from "@/components/sections/TechBadges";
 import { Badge } from "@/components/ui/Badge";
 
 export const generateStaticParams = () => projectSlugs.map((slug) => ({ slug }));
@@ -265,11 +266,7 @@ const CaseStudyPage = async ({ params }: { params: Promise<{ locale: string; slu
             <h2 className="text-foreground-dim mb-3 font-mono text-xs tracking-widest uppercase">
               {t("stack")}
             </h2>
-            <div className="flex flex-wrap gap-1.5">
-              {study.technologies.map((tech) => (
-                <Badge key={tech.slug}>{tech.name}</Badge>
-              ))}
-            </div>
+            <TechBadges technologies={study.technologies} />
           </div>
         </div>
       </div>

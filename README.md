@@ -15,7 +15,7 @@
 - Tailwind CSS v4
 - next-intl (i18n: `es` default, `en`)
 - MDX case studies (`next-mdx-remote`)
-- next-themes (dark default)
+- next-themes (follows the system)
 - Vitest for the unit suite
 - Vercel Analytics + Speed Insights, GA4 optional
 

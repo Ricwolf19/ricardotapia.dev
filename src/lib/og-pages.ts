@@ -64,7 +64,7 @@ export const pageCard = (page: OgPage, locale: string): OgCardProps => {
         ...base,
         chips: workFilters
           .filter((f) => f.value !== "all" && categories.has(f.value))
-          .map((f) => m.work[f.messageKey as keyof typeof m.work] as string),
+          .map((f) => m.work[f.messageKey]),
         visual: { kind: "images", srcs: covers(workProjects) },
       };
     }
@@ -103,7 +103,7 @@ export const pageCard = (page: OgPage, locale: string): OgCardProps => {
           kind: "list",
           title: m.og.channels,
           items: [
-            { label: "Email", note: siteConfig.email },
+            { label: m.nav.email, note: siteConfig.email },
             ...(siteConfig.socials.linkedin
               ? [{ label: "LinkedIn", note: profileHandle(siteConfig.socials.linkedin) }]
               : []),
@@ -119,7 +119,7 @@ export const projectCard = (project: Project, locale: string): OgCardProps => {
   const m = messagesFor(locale);
   const [cover] = covers([project]);
   const category = workFilters.find((f) => f.value === project.category);
-  const kind = category && (m.work[category.messageKey as keyof typeof m.work] as string);
+  const kind = category && m.work[category.messageKey];
   return {
     eyebrow: [m.og.caseStudy, kind].filter(Boolean).join(" / "),
     title: localize(project.title, locale),

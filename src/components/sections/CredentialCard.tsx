@@ -60,14 +60,12 @@ export const CredentialCard = ({
         credential.featured && "border-foreground/50",
       )}
     >
-      {/* A mouse shortcut to the labelled button below, so it stays out of the tab order. */}
+      {/* A mouse shortcut to the labelled button below: a plain div, so focus never lands on it. */}
       {credential.preview && onOpen && (
-        <button
-          type="button"
+        <div
           onClick={onOpen}
-          tabIndex={-1}
           aria-hidden
-          className="group border-border bg-surface-elevated relative -mx-5 -mt-5 mb-5 aspect-[16/10] overflow-hidden border-b"
+          className="group border-border bg-surface-elevated relative -mx-5 -mt-5 mb-5 aspect-[16/10] cursor-pointer overflow-hidden border-b"
         >
           <Image
             src={credential.preview}
@@ -76,7 +74,7 @@ export const CredentialCard = ({
             sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 320px"
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
           />
-        </button>
+        </div>
       )}
       <div className="flex items-start justify-between gap-3">
         <span className="border-border text-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-md border">

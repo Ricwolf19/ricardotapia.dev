@@ -77,7 +77,8 @@ export const CommandPalette = () => {
         label: t("copyEmail"),
         hint: siteConfig.email,
         run: () => {
-          void navigator.clipboard.writeText(siteConfig.email);
+          // Blocked (http, permissions): the address stays visible in the sidebar.
+          navigator.clipboard?.writeText(siteConfig.email).catch(() => undefined);
           close();
         },
       },

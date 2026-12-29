@@ -69,8 +69,8 @@ export interface SubApp {
   public?: boolean;
 }
 
-/** Why a project has no public URL — lets cards say "internal" instead of a generic lock. */
-export type ProjectNoLinkReason = "internal";
+/** Why a project has no public URL: an intranet, or a repo with paid third-party assets. */
+export type ProjectNoLinkReason = "internal" | "licensedAssets";
 
 /** What Ricardo did on a project, shown near the top of its case study. */
 export interface ProjectContribution {
@@ -126,7 +126,7 @@ export type EmploymentType = "full-time" | "part-time" | "freelance" | "contract
 
 export interface Experience {
   id: string;
-  role: string;
+  role: Localized;
   company: string;
   companyUrl?: string;
   location: Localized;

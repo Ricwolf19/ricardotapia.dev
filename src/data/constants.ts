@@ -1,9 +1,13 @@
+import type es from "../../messages/es.json";
 import type { ContactSubject, ProjectCategory } from "@/types";
 
 /** Category filters for /projects; "all" means no filter. */
 export type WorkFilter = "all" | ProjectCategory;
 
-export const workFilters: { value: WorkFilter; messageKey: string }[] = [
+export const workFilters: {
+  value: WorkFilter;
+  messageKey: `filter${string}` & keyof typeof es.work;
+}[] = [
   { value: "all", messageKey: "filterAll" },
   { value: "saas", messageKey: "filterSaas" },
   { value: "erp", messageKey: "filterErp" },

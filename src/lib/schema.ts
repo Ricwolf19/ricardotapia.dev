@@ -1,4 +1,4 @@
-import { siteConfig } from "@/data/site";
+import { CONTENT_UPDATED_ON, siteConfig } from "@/data/site";
 import { education } from "@/data/education";
 import { experiences } from "@/data/experience";
 import { earnedCredentials } from "@/data/credentials";
@@ -152,7 +152,6 @@ export const creativeWorkSchema = (
     /** Site-root path of the cover. */
     image?: string;
     keywords: string[];
-    datePublished?: string;
     liveUrl?: string;
     repoUrl?: string;
   },
@@ -166,7 +165,8 @@ export const creativeWorkSchema = (
   inLanguage: locale,
   isPartOf: { "@id": WEBSITE_ID },
   ...(work.image ? { image: absoluteUrl(work.image) } : {}),
-  ...(work.datePublished ? { datePublished: work.datePublished } : {}),
+  // The page, not the project: a project's launch says nothing about when this was written.
+  dateModified: CONTENT_UPDATED_ON,
   keywords: work.keywords.join(", "),
   author: personRef,
   creator: personRef,

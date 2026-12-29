@@ -14,7 +14,7 @@ export const OG_CONTENT_TYPE = "image/jpeg";
 const BACKGROUND = "#0c0c0f";
 const FOREGROUND = "#f4f4f5";
 const MUTED = "#a1a1aa";
-const DIM = "#71717a";
+const DIM = "#8e8e98";
 const BORDER = "#3f3f46";
 const SURFACE = "#16161a";
 

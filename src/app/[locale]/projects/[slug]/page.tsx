@@ -59,9 +59,10 @@ const AppDetails = ({ app }: { app: CaseStudy["publicApps"][number] }) => (
           href={app.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:text-accent-hover"
+          aria-label={app.name}
+          className="text-accent hover:text-accent-hover inline-flex size-6 items-center justify-center"
         >
-          <ExternalLink className="h-4 w-4" />
+          <ExternalLink className="h-4 w-4" aria-hidden />
         </a>
       )}
     </summary>
@@ -111,7 +112,6 @@ const CaseStudyPage = async ({ params }: { params: Promise<{ locale: string; slu
     description: study.seoDescription,
     image: study.cover,
     keywords: study.keywords,
-    datePublished: study.datePublished,
     liveUrl: study.liveUrl,
     repoUrl: study.repoUrl,
   });

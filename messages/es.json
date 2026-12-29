@@ -118,7 +118,8 @@
       "stack": "Stack",
       "subApps": "Aplicaciones del monorepo",
       "noLinks": {
-        "internal": "Aplicaciones de intranet; sin acceso público."
+        "internal": "Aplicaciones de intranet; sin acceso público.",
+        "licensedAssets": "El repositorio incluye recursos de pago de terceros, así que es privado."
       },
       "gallery": "Galería"
     },
@@ -291,7 +292,7 @@
   "seo": {
     "projects": {
       "title": "Proyectos: SaaS, ERP, apps y open source",
-      "description": "{projects} casos de estudio de software real: facturación electrónica CFDI, ERP, e-commerce, apps móviles y librerías open source, con mi aportación en cada uno."
+      "description": "{projects} casos de estudio de software real: facturación electrónica CFDI, ERP, e-commerce, apps móviles y librerías open source, con el stack y los retos de cada uno."
     },
     "experience": {
       "title": "Experiencia como desarrollador full-stack",

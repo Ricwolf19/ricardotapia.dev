@@ -73,7 +73,7 @@ export const StackExplorer = ({ groups, labels }: StackExplorerProps) => {
               })}
             </ul>
 
-            <div id={panelId} role="status">
+            <div id={panelId}>
               {open && (
                 <div
                   key={open.slug}

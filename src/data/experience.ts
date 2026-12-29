@@ -7,20 +7,24 @@ import { techList } from "./technologies";
 export const experiences: Experience[] = [
   {
     id: "exp-corpfiscal",
-    role: "Full-Stack Developer",
+    role: { es: "Desarrollador Full-Stack", en: "Full-Stack Developer" },
     company: "CorpFiscal",
     location: { es: "Chihuahua, México", en: "Chihuahua, Mexico" },
     type: "freelance",
     startDate: "2025-05",
     isCurrent: true,
     description: {
-      es: "Desarrollo de la plataforma operativa interna de un despacho fiscal sobre microservicios Express: 13 aplicaciones en monorepo (legal, clientes, contabilidad, recepción, RH, administración, corporativo y más). Pizarra colaborativa en tiempo real para sesiones fiscales con WebSockets, Excalidraw y Yjs.",
-      en: "Building the internal operating platform of a tax and accounting firm on Express microservices: 13 apps in a monorepo (legal, clients, accounting, reception, HR, administration, corporate and more). Real-time collaborative whiteboard for tax-planning sessions with WebSockets, Excalidraw and Yjs.",
+      es: "Desarrollo de la plataforma operativa interna de un despacho fiscal sobre microservicios Express: 13 aplicaciones en monorepo (legal, clientes, contabilidad, recepción, RH, administración, corporativo y más), con el expediente de cada empresa cliente cifrado y una pizarra colaborativa en tiempo real para sesiones fiscales.",
+      en: "Building the internal operating platform of a tax and accounting firm on Express microservices: 13 apps in a monorepo (legal, clients, accounting, reception, HR, administration, corporate and more), with every client company's documents encrypted and a real-time collaborative whiteboard for tax-planning sessions.",
     },
     highlights: [
       {
-        es: "Pizarra colaborativa en tiempo real; en una prueba de carga local, 200 clientes entraron a una sesión en menos de 0.5 s.",
-        en: "Real-time collaborative whiteboard; in a local load test, 200 clients joined a session in under 0.5 s.",
+        es: "Almacenamiento cifrado (AES-256) de los documentos de las empresas cliente, rehecho con permisos por registro.",
+        en: "Encrypted storage (AES-256) for client companies' documents, rebuilt with per-record access checks.",
+      },
+      {
+        es: "Pizarra colaborativa en tiempo real con Yjs, WebSockets y Excalidraw; en una prueba de carga local, 200 clientes entraron a una sesión en menos de 0.5 s.",
+        en: "Real-time collaborative whiteboard with Yjs, WebSockets and Excalidraw; in a local load test, 200 clients joined a session in under 0.5 s.",
       },
       {
         es: "App de proyectos, API contable de solo lectura en PostgreSQL y permisos en cada ruta.",
@@ -45,15 +49,15 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-pibytelabs",
-    role: "Full-Stack Developer",
+    role: { es: "Desarrollador Full-Stack", en: "Full-Stack Developer" },
     company: "PibyteLabs",
     location: { es: "Remoto, México", en: "Remote, Mexico" },
     type: "freelance",
     startDate: "2025-01",
     isCurrent: true,
     description: {
-      es: "Construyo sistemas full-stack para clientes de facturación electrónica, ERP, e-commerce, salud y educación, del modelo de datos al despliegue. Mantengo los paquetes internos de TypeScript que comparten los productos y soy autor de listkit y uploaderkit, open source en npm.",
-      en: "I build full-stack systems for clients in e-invoicing, ERP, e-commerce, health and education, from the data model to deployment. I maintain the internal TypeScript packages the products share, and I wrote listkit and uploaderkit, open source on npm.",
+      es: "Construyo sistemas full-stack para clientes de facturación electrónica, ERP, e-commerce, salud y educación, del modelo de datos al despliegue. Mantengo la librería interna de componentes que comparten los productos y soy autor de listkit y uploaderkit, open source en npm.",
+      en: "I build full-stack systems for clients in e-invoicing, ERP, e-commerce, health and education, from the data model to deployment. I maintain the internal component library the products share, and I wrote listkit and uploaderkit, open source on npm.",
     },
     highlights: [
       {
@@ -95,7 +99,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-sid",
-    role: "Full-Stack Developer",
+    role: { es: "Desarrollador Full-Stack", en: "Full-Stack Developer" },
     company: "SID Enterprise",
     location: { es: "Chihuahua, México", en: "Chihuahua, Mexico" },
     type: "full-time",
@@ -110,7 +114,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-honeywell",
-    role: "IT Intern",
+    role: { es: "Practicante de TI", en: "IT Intern" },
     company: "Honeywell Intelligrated",
     location: { es: "Chihuahua, México", en: "Chihuahua, Mexico" },
     type: "internship",

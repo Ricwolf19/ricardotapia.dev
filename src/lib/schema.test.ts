@@ -77,7 +77,6 @@ describe("creativeWorkSchema", () => {
     const output = emitted(
       creativeWorkSchema("es", { slug: "a", title: "A", description: "d", keywords: ["x"] }),
     );
-    expect("datePublished" in output).toBe(false);
     expect("sameAs" in output).toBe(false);
     expect("codeRepository" in output).toBe(false);
   });
@@ -89,12 +88,10 @@ describe("creativeWorkSchema", () => {
         title: "A",
         description: "d",
         keywords: ["x", "y"],
-        datePublished: "2025-03",
         liveUrl: "https://live.test",
         repoUrl: "https://github.com/x/y",
       }),
     );
-    expect(output.datePublished).toBe("2025-03");
     expect(output.keywords).toBe("x, y");
     expect(output.sameAs).toBe("https://live.test");
   });

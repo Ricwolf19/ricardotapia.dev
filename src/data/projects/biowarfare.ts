@@ -14,7 +14,7 @@ export const biowarfare: Project = {
   visibility: "private",
   category: "game",
   // The repo bundles paid Asset Store content, so it stays private: no links.
-  noLinkReason: "internal",
+  noLinkReason: "licensedAssets",
   thumbnail: "/images/projects/biowarfare/cover.png",
   // thumbnailReady: flip once the key art is in public/images/projects/biowarfare/.
   // gallery: ["/images/projects/biowarfare/gallery/01.png"] (add screenshots here).

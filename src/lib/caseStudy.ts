@@ -48,7 +48,6 @@ export const getCaseStudy = async (slug: string, locale: string) => {
     status: project.status,
     technologies: project.technologies,
     keywords: project.tags,
-    datePublished: project.launchDate ?? project.startDate,
     /** MDX source and the locale it is written in (differs from `locale` on fallback). */
     content,
     cover: project.thumbnailReady ? project.thumbnail : undefined,

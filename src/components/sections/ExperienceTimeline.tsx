@@ -27,7 +27,7 @@ export const ExperienceTimeline = () => {
             </div>
 
             <h3 className="mt-2 font-mono text-lg tracking-tight">
-              {exp.role} ·{" "}
+              {localize(exp.role, locale)} ·{" "}
               {exp.companyUrl ? (
                 <a
                   href={exp.companyUrl}

@@ -29,14 +29,13 @@ with document-level encryption.
 - Frontends: React 18 + Vite + React Router 7 + Tailwind 4 + TanStack Query.
 - Backend: Express 5 + MongoDB/Mongoose, JWT, Socket.io.
 - Invoicing: Facturapi (CFDI/SAT), with detailed handling of the tax domain:
-  CFDI multi-payment, the SAT cancellation cycle and payment CFDIs.
-- Document generation with pdf-lib; image
-  processing with Sharp.
+  CFDI multi-payment, the SAT cancellation cycle and payment CFDIs. Payments: Stripe.
+- Document generation with pdf-lib; image processing with Sharp.
 - WhatsApp messaging. Storage: Google Cloud Storage. Scheduled jobs: node-cron.
 
 ## Technical challenges
 
-- Coordinating 13 frontends against one shared backend while keeping types and
+- Coordinating 12 frontends against one shared backend while keeping types and
   SAT catalogs consistent.
 - Real-time collaboration with CRDTs (Yjs) synchronized over sockets in the
   tax-planning whiteboard.

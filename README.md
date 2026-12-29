@@ -14,8 +14,8 @@
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS v4
 - next-intl (i18n: `es` default, `en`)
-- MDX case studies (`next-mdx-remote` + `gray-matter`)
-- next-themes (dark default)
+- MDX case studies (`next-mdx-remote`)
+- next-themes (follows the system)
 - Vitest for the unit suite
 - Vercel Analytics + Speed Insights, GA4 optional
 
@@ -57,7 +57,6 @@ and each integration switches itself off instead of failing. See
 NEXT_PUBLIC_SITE_URL=https://ricardotapia.dev
 GITHUB_USERNAME=your-username
 CONTACT_EMAIL=you@email.com
-WHATSAPP_NUMBER=521XXXXXXXXXX
 
 # SEO / analytics
 GOOGLE_SITE_VERIFICATION=...      # Search Console HTML-tag verification
@@ -90,9 +89,8 @@ npm run test
 
 ## Content
 
-Projects are written in Spanish as the source of truth in `src/data/projects.ts`;
-English copy lives in `src/data/localize.ts` and is applied at runtime via the
-`localized()` helper.
+Projects live in `src/data/projects/`, one file each, with both languages side by
+side (`{ es, en }`); `localize(text, locale)` picks one.
 
 Case-study bodies are MDX under `content/projects/<locale>/<slug>.mdx`, fully
 translated in both locales. Adding a language means adding a folder: the loader

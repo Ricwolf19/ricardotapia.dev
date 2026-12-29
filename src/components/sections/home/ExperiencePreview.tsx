@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { recentExperience } from "@/data/experience";
+import { localize } from "@/lib/localize";
 import { formatDateRange } from "@/lib/utils";
 import { PreviewSection } from "./PreviewSection";
 
@@ -26,7 +27,7 @@ export const ExperiencePreview = async () => {
               {formatDateRange(exp.startDate, exp.endDate, locale, tExp("current"))}
             </span>
             <span className="min-w-0">
-              <span className="block font-mono text-sm">{exp.role}</span>
+              <span className="block font-mono text-sm">{localize(exp.role, locale)}</span>
               <span className="text-foreground-muted block text-sm">{exp.company}</span>
             </span>
           </li>

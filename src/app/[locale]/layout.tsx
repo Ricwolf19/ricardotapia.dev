@@ -10,7 +10,6 @@ import { siteConfig } from "@/data/site";
 import { defaultOgImage, localeUrl, ogAlternateLocale, ogLocale } from "@/lib/seo";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { AppShell } from "@/components/layout/AppShell";
-import { WhatsAppWidget } from "@/components/layout/WhatsAppWidget";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { personSchema, websiteSchema } from "@/lib/schema";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
@@ -42,14 +41,13 @@ export const generateMetadata = async ({
   const t = await getTranslations({ locale, namespace: "home.intro" });
   const description = t("description");
   // Localized site title: siteConfig.title is the Spanish source of truth.
-  const title = `${siteConfig.name} — ${t("role")}`;
+  const title = `${siteConfig.name} | ${t("role")}`;
   const image = defaultOgImage(locale);
 
   return {
     // metadataBase is inherited from the root layout (src/app/layout.tsx).
     title: { default: title, template: `%s | ${siteConfig.name}` },
     description,
-    keywords: siteConfig.keywords,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
@@ -152,7 +150,6 @@ const LocaleLayout = async ({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider messages={clientMessages}>
             <AppShell>{children}</AppShell>
-            <WhatsAppWidget />
           </NextIntlClientProvider>
         </ThemeProvider>
         <Analytics />

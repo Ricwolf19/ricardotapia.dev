@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { z } from "zod";
 import type { ContactResult, ContactSubject } from "@/types";
+import { contactSubjects } from "@/data/constants";
 import { features } from "@/lib/env";
 import { verifyRecaptcha } from "@/lib/recaptcha";
 import { checkRateLimit } from "@/lib/ratelimit";
@@ -11,13 +12,14 @@ import { sendContactEmail } from "@/lib/resend";
 const schema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
-  subject: z.enum(["project", "consulting", "collaboration", "other"]),
+  subject: z.enum(contactSubjects),
   message: z.string().min(10).max(5000),
   recaptchaToken: z.string().optional(),
 });
 
 const subjectLabel: Record<ContactSubject, string> = {
   project: "Project",
+  job: "Job opportunity",
   consulting: "Consulting",
   collaboration: "Collaboration",
   other: "Other",

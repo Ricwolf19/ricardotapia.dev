@@ -12,6 +12,8 @@ interface CopyRowProps {
   copyValue?: string;
   /** Optional destination for the small external-link icon. */
   href?: string;
+  /** Verb for the button's accessible name ("Copy"). */
+  copyLabel: string;
   copiedLabel: string;
   openLabel?: string;
 }
@@ -26,6 +28,7 @@ export const CopyRow = ({
   value,
   copyValue,
   href,
+  copyLabel,
   copiedLabel,
   openLabel,
 }: CopyRowProps) => {
@@ -47,18 +50,19 @@ export const CopyRow = ({
   };
 
   return (
-    <div className="group flex items-center gap-2 font-mono text-xs">
+    <div className="group flex items-center gap-1 font-mono text-xs">
       <button
         type="button"
         onClick={copy}
-        aria-live="polite"
-        title={copiedLabel}
-        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+        aria-label={`${copyLabel} ${label}: ${value}`}
+        className="flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-left"
       >
-        <span className="text-foreground-dim w-12 shrink-0 text-[10px] tracking-wider uppercase">
+        <span className="text-foreground-dim w-14 shrink-0 text-[10px] tracking-wider uppercase">
           {label}
         </span>
+        {/* `title` keeps a value readable if a long one is ever cut. */}
         <span
+          title={value}
           className={cn(
             "truncate transition-colors",
             copied ? "text-success" : "text-foreground-muted group-hover:text-foreground",
@@ -75,13 +79,17 @@ export const CopyRow = ({
           />
         )}
       </button>
+      {/* Its own region: a live region on the button would re-read the whole row. */}
+      <span role="status" className="sr-only">
+        {copied ? copiedLabel : ""}
+      </span>
       {href && (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={openLabel ? `${openLabel}: ${value}` : value}
-          className="text-foreground-dim hover:text-foreground shrink-0 transition-colors"
+          className="text-foreground-dim hover:text-foreground flex size-6 shrink-0 items-center justify-center transition-colors"
         >
           <ExternalLink className="h-3 w-3" aria-hidden />
         </a>

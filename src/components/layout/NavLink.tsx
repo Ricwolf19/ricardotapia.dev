@@ -1,6 +1,7 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/routing";
+import type { StaticPathname } from "@/i18n/pathnames";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,11 +16,12 @@ export const NavLink = ({
   variant,
   onClick,
 }: {
-  href: string;
+  href: StaticPathname;
   label: string;
   variant: "sidebar" | "overlay";
   onClick?: () => void;
 }) => {
+  // The route template ("/projects/[slug]"), so a case study keeps "/projects" active.
   const pathname = usePathname();
   const active =
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

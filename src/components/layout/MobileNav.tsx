@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/routing";
+import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/routing";
 import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { useOverlayLayer } from "@/components/overlay/overlayStack";
@@ -14,12 +15,12 @@ import { useOverlayTransition } from "@/components/overlay/useOverlayTransition"
 import { cn } from "@/lib/utils";
 import { NavList } from "./NavList";
 import { NavUtilities } from "./NavUtilities";
-import { APP_SHELL_ID, WHATSAPP_WIDGET_ID } from "./shell-ids";
+import { APP_SHELL_ID } from "./shell-ids";
 
 /** Tailwind `lg`; the sidebar takes over at this width. */
 const DESKTOP_QUERY = "(min-width: 64rem)";
 /** Elements made inert while the overlay is open (the overlay itself is portaled). */
-const INERT_IDS = [APP_SHELL_ID, WHATSAPP_WIDGET_ID];
+const INERT_IDS = [APP_SHELL_ID];
 
 /**
  * Mobile (<lg) chrome: a sticky top bar and a full-screen navigation overlay.
@@ -38,7 +39,8 @@ export const MobileNav = () => {
 
   const close = () => setOpen(false);
 
-  // Route change closes it.
+  // Any URL change closes it. next/navigation, not next-intl: with localized
+  // pathnames next-intl returns the route template, the same for every case study.
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
@@ -72,7 +74,7 @@ export const MobileNav = () => {
 
   return (
     <>
-      <header className="border-border bg-background/90 sticky top-0 z-50 flex h-14 items-center justify-between border-b px-6 backdrop-blur lg:hidden">
+      <header className="border-border bg-background/90 sticky top-0 z-50 flex h-14 items-center justify-between border-b px-(--gutter) backdrop-blur lg:hidden">
         <Link href="/" className="font-mono text-sm font-medium">
           {siteConfig.name}
         </Link>
@@ -102,7 +104,7 @@ export const MobileNav = () => {
               entered ? "opacity-100" : "opacity-0",
             )}
           >
-            <div className="border-border flex h-14 items-center justify-between border-b px-6">
+            <div className="border-border flex h-14 items-center justify-between border-b px-(--gutter)">
               <h2 id="mobile-nav-title" className="font-mono text-sm font-medium">
                 {siteConfig.name}
               </h2>
@@ -117,7 +119,7 @@ export const MobileNav = () => {
               </Button>
             </div>
 
-            <div className="flex flex-1 flex-col px-7 py-8">
+            <div className="flex flex-1 flex-col px-(--gutter) py-8">
               <NavList variant="overlay" includeHome entered={entered} onNavigate={close} />
               <div
                 className={cn(

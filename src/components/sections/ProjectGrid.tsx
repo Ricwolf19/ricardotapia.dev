@@ -25,11 +25,12 @@ export const ProjectGrid = ({ projects }: ProjectGridProps) => {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t("filterLabel")} className="flex flex-wrap gap-2">
         {workFilters.map((f) => (
           <button
             key={f.value}
             type="button"
+            aria-pressed={filter === f.value}
             onClick={() => startTransition(() => setFilter(f.value))}
             className={cn(
               "h-8 rounded-full border px-4 font-mono text-xs transition-colors",
@@ -42,6 +43,11 @@ export const ProjectGrid = ({ projects }: ProjectGridProps) => {
           </button>
         ))}
       </div>
+
+      <h2 className="sr-only">{t("title")}</h2>
+      <p role="status" className="sr-only">
+        {t("resultCount", { count: filtered.length })}
+      </p>
 
       {filtered.length === 0 ? (
         <p className="text-foreground-muted py-12 text-center">{t("empty")}</p>

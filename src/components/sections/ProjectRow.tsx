@@ -4,7 +4,7 @@ import { FaGithub } from "react-icons/fa";
 import { Link } from "@/i18n/routing";
 import type { Project } from "@/types";
 import { getPublicUrl } from "@/data/projects";
-import { getTagline } from "@/data/localize";
+import { localize } from "@/lib/localize";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -20,8 +20,10 @@ interface ProjectRowProps {
  * scroll-in entrance is pure CSS (`.reveal`). */
 export const ProjectRow = async ({ project, index }: ProjectRowProps) => {
   const t = await getTranslations("home.featured");
+  const tWork = await getTranslations("work");
   const tStatus = await getTranslations("status");
   const locale = await getLocale();
+  const title = localize(project.title, locale);
   const pub = getPublicUrl(project);
   const shortcutLabel = pub?.kind === "repo" ? t("viewRepo") : t("viewLive");
 
@@ -36,7 +38,10 @@ export const ProjectRow = async ({ project, index }: ProjectRowProps) => {
         </span>
 
         {/* Main area -> case study */}
-        <Link href={`/projects/${project.slug}`} className="flex min-w-0 flex-1 items-center gap-4">
+        <Link
+          href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }}
+          className="flex min-w-0 flex-1 items-center gap-4"
+        >
           <ProjectThumbnail
             project={project}
             priority={index === 0}
@@ -46,14 +51,14 @@ export const ProjectRow = async ({ project, index }: ProjectRowProps) => {
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-mono text-lg tracking-tight">{project.title}</h3>
+              <h3 className="font-mono text-lg tracking-tight">{title}</h3>
               <Badge variant="accent">{project.category.toUpperCase()}</Badge>
               <Badge variant={project.status === "production" ? "production" : "development"}>
                 {tStatus(project.status)}
               </Badge>
             </div>
             <p className="text-foreground-muted mt-1.5 line-clamp-1 text-sm">
-              {getTagline(project, locale)}
+              {localize(project.tagline, locale)}
             </p>
           </div>
         </Link>
@@ -64,7 +69,7 @@ export const ProjectRow = async ({ project, index }: ProjectRowProps) => {
             href={pub.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${shortcutLabel} — ${project.title}`}
+            aria-label={`${shortcutLabel}: ${title}`}
             className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "shrink-0")}
           >
             {shortcutLabel}
@@ -77,7 +82,7 @@ export const ProjectRow = async ({ project, index }: ProjectRowProps) => {
         ) : (
           <span className="border-border text-foreground-dim inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3.5 font-mono text-xs">
             <Lock className="h-3.5 w-3.5" />
-            {t("comingSoon")}
+            {tWork("private")}
           </span>
         )}
 

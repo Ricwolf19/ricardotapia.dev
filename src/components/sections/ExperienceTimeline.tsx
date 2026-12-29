@@ -1,11 +1,8 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { experiences } from "@/data/experience";
-import {
-  getExperienceDescription,
-  getExperienceHighlights,
-  getExperienceImageAlt,
-} from "@/data/localize";
+import { localize } from "@/lib/localize";
+import { TechBadges } from "@/components/sections/TechBadges";
 import { Badge } from "@/components/ui/Badge";
 import { formatDateRange } from "@/lib/utils";
 
@@ -16,7 +13,7 @@ export const ExperienceTimeline = () => {
   return (
     <ol className="border-border relative space-y-12 border-l pl-6">
       {experiences.map((exp) => {
-        const highlights = getExperienceHighlights(exp, locale);
+        const highlights = (exp.highlights ?? []).map((h) => localize(h, locale));
         return (
           <li key={exp.id} className="relative">
             <span className="border-background bg-primary absolute top-1.5 -left-[1.65rem] h-3 w-3 rounded-full border-2" />
@@ -31,7 +28,7 @@ export const ExperienceTimeline = () => {
             </div>
 
             <h3 className="mt-2 font-mono text-lg tracking-tight">
-              {exp.role} ·{" "}
+              {localize(exp.role, locale)} ·{" "}
               {exp.companyUrl ? (
                 <a
                   href={exp.companyUrl}
@@ -46,9 +43,9 @@ export const ExperienceTimeline = () => {
               )}
             </h3>
 
-            <p className="text-foreground-dim text-xs">{exp.location}</p>
+            <p className="text-foreground-dim text-xs">{localize(exp.location, locale)}</p>
             <p className="text-foreground-muted mt-3 max-w-2xl text-sm leading-relaxed">
-              {getExperienceDescription(exp, locale)}
+              {localize(exp.description, locale)}
             </p>
 
             {highlights.length > 0 && (
@@ -62,7 +59,7 @@ export const ExperienceTimeline = () => {
             {exp.image && (
               <Image
                 src={exp.image.src}
-                alt={getExperienceImageAlt(exp, locale)}
+                alt={localize(exp.image.alt, locale)}
                 width={exp.image.width}
                 height={exp.image.height}
                 sizes="(max-width: 768px) 100vw, 640px"
@@ -70,11 +67,7 @@ export const ExperienceTimeline = () => {
               />
             )}
 
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {exp.technologies.map((tech) => (
-                <Badge key={tech.slug}>{tech.name}</Badge>
-              ))}
-            </div>
+            <TechBadges technologies={exp.technologies} className="mt-3" />
           </li>
         );
       })}

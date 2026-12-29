@@ -10,9 +10,8 @@ import { Label } from "@/components/ui/Label";
 import { Button } from "@/components/ui/Button";
 import { contactAction } from "@/actions/contact";
 import { useRecaptcha } from "@/lib/recaptcha-client";
-import type { ContactResult, ContactSubject } from "@/types";
-
-const SUBJECTS: ContactSubject[] = ["project", "consulting", "collaboration", "other"];
+import type { ContactResult } from "@/types";
+import { contactSubjects } from "@/data/constants";
 
 interface ContactFormProps {
   /** Destination email (passed from the server to use the real env value). */
@@ -55,8 +54,8 @@ export const ContactForm = ({ email, live, recaptchaSiteKey }: ContactFormProps)
       const subjectKey = String(data.get("subject") ?? "other");
       const message = String(data.get("message") ?? "");
       const from = String(data.get("email") ?? "");
-      const subject = `[ricardotapia.dev] ${t(`subjects.${subjectKey}`)} — ${name}`;
-      const body = `${message}\n\n— ${name} (${from})`;
+      const subject = `[ricardotapia.dev] ${t(`subjects.${subjectKey}`)}: ${name}`;
+      const body = `${message}\n\n${name} (${from})`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setMailtoSent(true);
       return;
@@ -110,7 +109,7 @@ export const ContactForm = ({ email, live, recaptchaSiteKey }: ContactFormProps)
           {t("subject")}
         </Label>
         <Select id="subject" name="subject" defaultValue="project">
-          {SUBJECTS.map((s) => (
+          {contactSubjects.map((s) => (
             <option key={s} value={s}>
               {t(`subjects.${s}`)}
             </option>

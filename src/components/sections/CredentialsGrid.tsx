@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Credential } from "@/types";
-import { getCredentialIssuer, getCredentialTitle } from "@/data/localize";
+import { localize } from "@/lib/localize";
 import { FileViewer } from "@/components/file-viewer/FileViewer";
 import { useFileViewerLabels } from "@/components/file-viewer/useFileViewerLabels";
 import { CredentialCard } from "@/components/sections/CredentialCard";
@@ -20,17 +20,17 @@ export const CredentialsGrid = ({ credentials }: { credentials: Credential[] }) 
 
   return (
     <>
-      <ul className="stagger grid items-stretch gap-5 sm:grid-cols-2">
+      <ul className="stagger grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {credentials.map((credential) => (
           <CredentialCard
             key={credential.id}
             credential={credential}
-            title={getCredentialTitle(credential, locale)}
-            issuer={getCredentialIssuer(credential, locale)}
+            title={localize(credential.title, locale)}
             typeLabel={t(`type.${credential.docType}`)}
             currentLabel={t("current")}
             actionLabel={t("viewDocument")}
             verifyLabel={t("verify")}
+            featuredLabel={t("featured")}
             targetLabel={
               credential.status === "earned"
                 ? undefined

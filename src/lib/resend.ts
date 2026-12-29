@@ -34,8 +34,8 @@ export const sendContactEmail = async (args: ContactEmailArgs): Promise<boolean>
         from,
         to: [to],
         reply_to: args.email,
-        subject: `[ricardotapia.dev] ${args.subject} — ${args.name}`,
-        text: `${args.message}\n\n— ${args.name} (${args.email})`,
+        subject: `[ricardotapia.dev] ${args.subject}: ${args.name}`,
+        text: `${args.message}\n\n${args.name} (${args.email})`,
       }),
       cache: "no-store",
     });

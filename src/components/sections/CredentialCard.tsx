@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Eye, ExternalLink, FileText, GraduationCap, ShieldCheck } from "lucide-react";
 import type { Credential } from "@/types";
 import { Badge } from "@/components/ui/Badge";
@@ -14,12 +15,12 @@ const ICON: Record<Credential["docType"], typeof FileText> = {
 interface CredentialCardProps {
   credential: Credential;
   title: string;
-  issuer: string;
   typeLabel: string;
   /** Fallback for an open-ended study period. */
   currentLabel: string;
   actionLabel: string;
   verifyLabel: string;
+  featuredLabel: string;
   /** "Target: …" line for upcoming credentials; omit for earned ones. */
   targetLabel?: string;
   locale: string;
@@ -35,11 +36,11 @@ interface CredentialCardProps {
 export const CredentialCard = ({
   credential,
   title,
-  issuer,
   typeLabel,
   currentLabel,
   actionLabel,
   verifyLabel,
+  featuredLabel,
   targetLabel,
   locale,
   onOpen,
@@ -54,13 +55,33 @@ export const CredentialCard = ({
   return (
     <li
       id={`credential-${credential.id}`}
-      className="border-border bg-surface lift flex h-full scroll-mt-24 flex-col rounded-lg border p-5"
+      className={cn(
+        "border-border bg-surface lift flex h-full scroll-mt-24 flex-col overflow-hidden rounded-lg border p-5",
+        credential.featured && "border-foreground/50",
+      )}
     >
+      {/* A mouse shortcut to the labelled button below: a plain div, so focus never lands on it. */}
+      {credential.preview && onOpen && (
+        <div
+          onClick={onOpen}
+          aria-hidden
+          className="group border-border bg-surface-elevated relative -mx-5 -mt-5 mb-5 aspect-[16/10] cursor-pointer overflow-hidden border-b"
+        >
+          <Image
+            src={credential.preview}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 320px"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        </div>
+      )}
       <div className="flex items-start justify-between gap-3">
         <span className="border-border text-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-md border">
           <Icon className="h-5 w-5" aria-hidden />
         </span>
         <div className="flex flex-wrap justify-end gap-1.5">
+          {credential.featured && <Badge variant="accent">{featuredLabel}</Badge>}
           <Badge>{typeLabel}</Badge>
           <CredentialStatusBadge status={credential.status} />
         </div>
@@ -69,7 +90,7 @@ export const CredentialCard = ({
       <h3 className="mt-4 line-clamp-3 min-h-[2lh] font-mono text-base leading-snug tracking-tight">
         {title}
       </h3>
-      <p className="text-foreground-muted mt-1 line-clamp-2 text-sm">{issuer}</p>
+      <p className="text-foreground-muted mt-1 line-clamp-2 text-sm">{credential.issuer}</p>
       {period && <p className="text-foreground-dim mt-1 font-mono text-xs">{period}</p>}
 
       {/* `mt-auto` pins the actions to the card's bottom edge; grid rows stretch

@@ -17,7 +17,7 @@
   --border-strong: #d4d4d8;
   --foreground: #0a0a0a;
   --foreground-muted: #52525b;
-  --foreground-dim: #71717a;
+  --foreground-dim: #6b6b74;
   /* Primary = ink. Buttons invert (ink on paper / paper on ink). */
   --primary: #0a0a0a;
   --primary-hover: #27272a;
@@ -30,6 +30,24 @@
   /* Fonts (injected by next/font as vars on <html>) */
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Layout. One side gutter for every page column, the mobile bar and the
+     overlay (`px-(--gutter)`), so their edges line up at every width; the
+     sidebar is wide enough for the longest contact value without truncating. */
+  --gutter: 1.5rem;
+  --sidebar-width: 18rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --gutter: 3rem;
+  }
 }
 
 .dark {
@@ -40,7 +58,7 @@
   --border-strong: #3f3f46;
   --foreground: #f4f4f5;
   --foreground-muted: #a1a1aa;
-  --foreground-dim: #71717a;
+  --foreground-dim: #8e8e98;
   --primary: #f4f4f5;
   --primary-hover: #ffffff;
   --accent: #f4f4f5;
@@ -83,6 +101,13 @@
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+
+  /* One visible focus ring everywhere; a component may restyle it, never remove it. */
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   body {
@@ -205,4 +230,10 @@
     transparent 1px
   );
   background-size: 10px 10px;
+}
+
+/* Typography wraps inline code in literal backticks; the mono font is enough. */
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
 }

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["500"], display: "sw
 const NotFound = () => (
   <html lang="es" className={geistMono.className}>
     <head>
-      <title>404 — {siteConfig.name}</title>
+      <title>404 | {siteConfig.name}</title>
       <meta name="robots" content="noindex" />
       <style>{`
         :root { color-scheme: light dark; --bg: #ffffff; --ink: #0a0a0a; --muted: #52525b; --border: #e4e4e7; }

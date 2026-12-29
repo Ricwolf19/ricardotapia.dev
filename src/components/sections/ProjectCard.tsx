@@ -3,7 +3,7 @@ import { ArrowUpRight, Globe, Lock, Star } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import type { Project } from "@/types";
 import { getLiveUrl } from "@/data/projects";
-import { getTagline } from "@/data/localize";
+import { localize } from "@/lib/localize";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { ProjectThumbnail } from "./ProjectThumbnail";
 
@@ -34,7 +34,7 @@ export const ProjectCard = ({ project, priority = false, activeNow = false }: Pr
 
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }}
       className="group border-border bg-surface lift relative flex h-full flex-col overflow-hidden rounded-lg border"
     >
       <ProjectThumbnail project={project} priority={priority} className="aspect-[16/10] w-full" />
@@ -72,8 +72,10 @@ export const ProjectCard = ({ project, priority = false, activeNow = false }: Pr
           )}
         </div>
 
-        <h3 className="font-mono text-lg tracking-tight">{project.title}</h3>
-        <p className="text-foreground-muted line-clamp-2 text-sm">{getTagline(project, locale)}</p>
+        <h3 className="font-mono text-lg tracking-tight">{localize(project.title, locale)}</h3>
+        <p className="text-foreground-muted line-clamp-2 text-sm">
+          {localize(project.tagline, locale)}
+        </p>
 
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
           {project.technologies.slice(0, 4).map((tech) => (

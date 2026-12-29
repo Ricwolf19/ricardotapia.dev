@@ -1,4 +1,3 @@
-/** DOM ids the mobile overlay makes inert while open; shared so no file guesses a string. */
+/** DOM ids shared between layout files, so none guesses a string. The mobile menu makes the shell inert. */
 export const APP_SHELL_ID = "app-shell";
-export const WHATSAPP_WIDGET_ID = "whatsapp-widget";
 export const MAIN_ID = "main";

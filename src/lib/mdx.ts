@@ -1,18 +1,16 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
-import type { ProjectFrontmatter } from "@/types";
 import { routing } from "@/i18n/routing";
 
 /**
  * Case-study bodies, one directory per locale:
  * `content/projects/<locale>/<slug>.mdx`. Adding a language is adding a folder —
- * nothing here needs to change.
+ * nothing here needs to change. The files are body only: titles, taglines and the
+ * rest of a project live in src/data/projects.
  */
 const CONTENT_DIR = path.join(process.cwd(), "content", "projects");
 
 export interface ProjectContent {
-  frontmatter: ProjectFrontmatter;
   body: string;
   /** The locale actually read, which differs from the requested one on fallback. */
   locale: string;
@@ -20,9 +18,8 @@ export interface ProjectContent {
 
 const readLocale = async (locale: string, slug: string): Promise<ProjectContent | null> => {
   try {
-    const raw = await fs.readFile(path.join(CONTENT_DIR, locale, `${slug}.mdx`), "utf-8");
-    const { data, content } = matter(raw);
-    return { frontmatter: data as ProjectFrontmatter, body: content, locale };
+    const body = await fs.readFile(path.join(CONTENT_DIR, locale, `${slug}.mdx`), "utf-8");
+    return { body, locale };
   } catch {
     return null;
   }

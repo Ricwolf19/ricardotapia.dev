@@ -1,9 +1,11 @@
-import { siteConfig } from "@/data/site";
+import { CONTENT_UPDATED_ON, siteConfig } from "@/data/site";
 import { education } from "@/data/education";
 import { experiences } from "@/data/experience";
 import { earnedCredentials } from "@/data/credentials";
-import { getCredentialIssuer, getCredentialTitle } from "@/data/localize";
-import { absoluteUrl, localeUrl } from "@/lib/seo";
+import { localize } from "@/lib/localize";
+import type { SiteSection } from "@/data/sections";
+import { sectionCopy } from "@/lib/sectionCopy";
+import { absoluteUrl, localeUrl, ogCardPath } from "@/lib/seo";
 
 /**
  * Stable `@id` anchors. Every schema on the site references the same Person and
@@ -17,9 +19,7 @@ export const WEBSITE_ID = absoluteUrl("/#website");
 const personRef = { "@id": PERSON_ID };
 
 const jobTitle = (locale: string): string =>
-  locale === "en"
-    ? "Cross-Platform Software Developer"
-    : "Desarrollador de Software Multiplataforma";
+  locale === "en" ? "Full-Stack Software Engineer" : "Ingeniero de Software Full-Stack";
 
 /** Schools deduped — two degrees from the same university is one `alumniOf`. */
 const alumniOf = [...new Set(education.map((e) => e.school))].map((school) => ({
@@ -39,9 +39,9 @@ const worksFor = experiences
 const hasCredential = (locale: string) =>
   earnedCredentials.map((c) => ({
     "@type": "EducationalOccupationalCredential",
-    name: getCredentialTitle(c, locale),
+    name: localize(c.title, locale),
     credentialCategory: c.docType === "degree" ? "degree" : "certificate",
-    recognizedBy: { "@type": "Organization", name: getCredentialIssuer(c, locale) },
+    recognizedBy: { "@type": "Organization", name: c.issuer },
     ...(c.verifyUrl ? { url: c.verifyUrl } : {}),
   }));
 
@@ -63,7 +63,7 @@ export const personSchema = (locale: string, description: string) => ({
     addressCountry: siteConfig.location.countryCode,
   },
   nationality: { "@type": "Country", name: siteConfig.location.countryName },
-  knowsAbout: siteConfig.keywords,
+  knowsAbout: siteConfig.expertise,
   knowsLanguage: ["es", "en"],
   alumniOf,
   hasCredential: hasCredential(locale),
@@ -98,53 +98,75 @@ export const profilePageSchema = (locale: string, name: string, description: str
   mainEntity: personRef,
 });
 
-/** `/projects` — the portfolio index, as an ordered list of the case-study URLs. */
+/** What kind of page each section is; the rest are plain WebPages. */
+const PAGE_TYPE: Partial<Record<SiteSection["key"], string>> = {
+  projects: "CollectionPage",
+  experience: "AboutPage",
+  contact: "ContactPage",
+};
+
+/** A section page, in the same words as its <title> and description. */
+export const sectionPageSchema = (locale: string, key: SiteSection["key"]) => {
+  const { title, description, path } = sectionCopy(key, locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": PAGE_TYPE[key] ?? "WebPage",
+    url: localeUrl(locale, path),
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: personRef,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: localeUrl(locale, ogCardPath(path)),
+    },
+  };
+};
+
+/** `/projects`: the section page plus an ordered list of its case studies. */
 export const collectionPageSchema = (
   locale: string,
-  meta: { name: string; description: string; path: string },
-  slugs: readonly string[],
+  projects: readonly { slug: string; name: string }[],
 ) => ({
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  url: localeUrl(locale, meta.path),
-  name: meta.name,
-  description: meta.description,
-  inLanguage: locale,
-  isPartOf: { "@id": WEBSITE_ID },
-  about: personRef,
+  ...sectionPageSchema(locale, "projects"),
   mainEntity: {
     "@type": "ItemList",
-    numberOfItems: slugs.length,
-    itemListElement: slugs.map((slug, i) => ({
+    numberOfItems: projects.length,
+    itemListElement: projects.map(({ slug, name }, i) => ({
       "@type": "ListItem",
       position: i + 1,
+      name,
       url: localeUrl(locale, `/projects/${slug}`),
     })),
   },
 });
 
-/** One case study. */
+/** One case study. `codeRepository` only exists on SoftwareSourceCode, so open-source work is that. */
 export const creativeWorkSchema = (
   locale: string,
   work: {
     slug: string;
     title: string;
     description: string;
+    /** Site-root path of the cover. */
+    image?: string;
     keywords: string[];
-    datePublished?: string;
     liveUrl?: string;
     repoUrl?: string;
   },
 ) => ({
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
+  "@type": work.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
   name: work.title,
   headline: work.title,
   description: work.description,
   url: localeUrl(locale, `/projects/${work.slug}`),
   inLanguage: locale,
   isPartOf: { "@id": WEBSITE_ID },
-  ...(work.datePublished ? { datePublished: work.datePublished } : {}),
+  ...(work.image ? { image: absoluteUrl(work.image) } : {}),
+  // The page, not the project: a project's launch says nothing about when this was written.
+  dateModified: CONTENT_UPDATED_ON,
   keywords: work.keywords.join(", "),
   author: personRef,
   creator: personRef,

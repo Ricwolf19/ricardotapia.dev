@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import sitemap, { STATIC_PATHS } from "@/app/sitemap";
-import { hreflangMap } from "@/lib/seo";
-import { siteConfig } from "@/data/site";
-import { navEntries } from "@/data/nav";
+import { hreflangMap, localeUrl } from "@/lib/seo";
+import { legacyRedirects } from "@/lib/redirects";
+import { CONTENT_UPDATED_ON, siteConfig } from "@/data/site";
 import { projects, projectSlugs } from "@/data/projects";
 
 const entries = sitemap();
@@ -40,33 +40,40 @@ describe("sitemap", () => {
 
   it("ranks the home above the section indexes", () => {
     const home = entries.find((e) => e.url === `${siteConfig.url}/es`);
-    const work = entries.find((e) => e.url === `${siteConfig.url}/es/projects`);
+    const work = entries.find((e) => e.url === `${siteConfig.url}/es/proyectos`);
     expect(home?.priority).toBeGreaterThan(work?.priority ?? 0);
   });
 
   it("excludes internal projects, which would 404", () => {
     for (const p of projects.filter((x) => x.status === "internal")) {
-      expect(urls.some((u) => u.includes(`/projects/${p.slug}`))).toBe(false);
+      for (const locale of ["es", "en"]) {
+        expect(urls).not.toContain(localeUrl(locale, `/projects/${p.slug}`));
+      }
     }
   });
 
   it("includes the public internship case study", () => {
-    expect(urls).toContain(`${siteConfig.url}/es/projects/honeywell`);
+    expect(urls).toContain(`${siteConfig.url}/es/proyectos/honeywell`);
   });
 
-  it("covers every navigation entry, so no linked page is missing from the index", () => {
-    for (const entry of navEntries) {
-      expect(STATIC_PATHS).toContain(entry.href);
-    }
+  it("lists only final URLs: none of them is a redirect source", () => {
+    const literalSources = new Set(legacyRedirects.map((r) => r.source));
+    for (const url of urls) expect(literalSources.has(url.replace(siteConfig.url, ""))).toBe(false);
   });
 
-  it("carries no renamed path", () => {
-    for (const url of urls) {
-      expect(url).not.toMatch(/\/(work|about|certificaciones)(\/|$)/);
-    }
+  it("serves Spanish pages under Spanish paths", () => {
+    expect(urls).toContain(`${siteConfig.url}/es/proyectos`);
+    expect(urls).toContain(`${siteConfig.url}/es/certificaciones`);
+    expect(urls).not.toContain(`${siteConfig.url}/es/projects`);
   });
 
-  it("gives every entry a lastModified", () => {
-    for (const entry of entries) expect(entry.lastModified).toBeDefined();
+  it("dates every entry by its content, not by the build", () => {
+    for (const entry of entries) expect(entry.lastModified).toEqual(new Date(CONTENT_UPDATED_ON));
+  });
+
+  it("lists a case study's screenshots as absolute URLs", () => {
+    const entry = entries.find((e) => e.url.endsWith("/en/projects/facturalandia"));
+    expect(entry?.images?.length).toBeGreaterThan(1);
+    for (const url of entry?.images ?? []) expect(url.startsWith(`${siteConfig.url}/`)).toBe(true);
   });
 });

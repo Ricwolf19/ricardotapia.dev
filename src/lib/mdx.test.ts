@@ -45,11 +45,11 @@ describe("case-study content", () => {
     expect(await getContentSlugs("pt")).toEqual([]);
   });
 
-  it("parses frontmatter and keeps the slug consistent with the filename", async () => {
+  it("carries no frontmatter: project data has one home, src/data/projects", async () => {
     for (const locale of ["es", "en"]) {
-      const content = await getProjectContent("listkit", locale);
-      expect(content?.frontmatter.slug).toBe("listkit");
-      expect(content?.frontmatter.title).toBeTruthy();
+      for (const slug of await getContentSlugs(locale)) {
+        expect((await getProjectContent(slug, locale))?.body).toMatch(/^## /);
+      }
     }
   });
 });

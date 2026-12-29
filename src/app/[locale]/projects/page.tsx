@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { workProjects, projectSlugs } from "@/data/projects";
+import { workProjects } from "@/data/projects";
 import { Section } from "@/components/layout/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ProjectGrid } from "@/components/sections/ProjectGrid";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { pageMetadata } from "@/lib/seo";
+import { localize } from "@/lib/localize";
+import { sectionMetadata } from "@/lib/sectionCopy";
 import { collectionPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -15,8 +16,7 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "work" });
-  return pageMetadata(locale, "/projects", { title: t("title"), description: t("subtitle") });
+  return sectionMetadata("projects", locale);
 };
 
 const WorkPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
@@ -25,12 +25,11 @@ const WorkPage = async ({ params }: { params: Promise<{ locale: string }> }) => 
   const t = await getTranslations({ locale, namespace: "work" });
 
   return (
-    <Section wide>
+    <Section>
       <JsonLd
         data={collectionPageSchema(
           locale,
-          { name: t("title"), description: t("subtitle"), path: "/projects" },
-          projectSlugs,
+          workProjects.map((p) => ({ slug: p.slug, name: localize(p.title, locale) })),
         )}
       />
       <Breadcrumbs locale={locale} trail={[{ name: t("title"), path: "/projects" }]} />

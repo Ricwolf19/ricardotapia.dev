@@ -3,8 +3,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Section } from "@/components/layout/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StackGroups } from "@/components/sections/StackGroups";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { pageMetadata } from "@/lib/seo";
+import { sectionPageSchema } from "@/lib/schema";
+import { sectionMetadata } from "@/lib/sectionCopy";
 
 export const generateMetadata = async ({
   params,
@@ -12,8 +14,7 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "stack" });
-  return pageMetadata(locale, "/stack", { title: t("title"), description: t("subtitle") });
+  return sectionMetadata("stack", locale);
 };
 
 const StackPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
@@ -23,6 +24,7 @@ const StackPage = async ({ params }: { params: Promise<{ locale: string }> }) =>
 
   return (
     <Section>
+      <JsonLd data={sectionPageSchema(locale, "stack")} />
       <Breadcrumbs locale={locale} trail={[{ name: t("title"), path: "/stack" }]} />
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 

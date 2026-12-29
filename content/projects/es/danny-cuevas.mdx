@@ -1,15 +1,3 @@
----
-title: "Danny Cuevas"
-slug: "danny-cuevas"
-tagline: "Portafolio fotográfico con panel administrativo para gestión de álbumes e imágenes."
-status: "production"
-visibility: "public"
-category: "marketing"
-startDate: "2024-07"
-thumbnail: "/images/projects/danny-cuevas-thumb.jpg"
-tags: ["portfolio", "nextjs", "postgresql", "aws-s3"]
----
-
 ## Contexto
 
 Sitio de portafolio para el fotógrafo Daniel Cuevas. Además de la presencia pública, incluye un panel administrativo para que el propio fotógrafo gestione sus álbumes e imágenes.
@@ -18,21 +6,21 @@ Sitio de portafolio para el fotógrafo Daniel Cuevas. Además de la presencia p�
 
 Aplicación Next.js con App Router organizada en tres zonas:
 
-- `(main)` — páginas públicas: portafolio y contacto.
-- `admin` — gestión de álbumes e imágenes (las migraciones incluyen álbumes, fechas de prioridad y presentaciones).
-- `login` — autenticación con Auth.js.
+- `(main)`: páginas públicas de portafolio y contacto.
+- `admin`: gestión de álbumes e imágenes (las migraciones incluyen álbumes, fechas de prioridad y presentaciones).
+- `login`: autenticación con Auth.js.
 
-La capa de datos sigue el patrón `actions/` (con un `schema.ts` por dominio) y `services/` para consultas. El tipado de base de datos se genera automáticamente (Kanel + PgTyped).
+La capa de datos sigue el patrón `actions/` (con un `schema.ts` por dominio) y `services/` para consultas. El tipado de la base de datos se genera automáticamente con Kanel y PgTyped.
 
 ## Stack
 
 - Next.js + TypeScript + Tailwind CSS.
 - PostgreSQL; tipos y validadores Zod generados con Kanel, consultas con PgTyped.
 - `node-pg-migrate` para migraciones SQL.
-- Auth.js (NextAuth) + next-safe-action; nuqs para estado en la URL.
-- AWS S3 con URLs prefirmadas para la subida de imágenes.
+- Auth.js (NextAuth) + next-safe-action; nuqs para el estado en la URL.
+- Backblaze B2 (API compatible con S3) con URLs prefirmadas para la subida de imágenes.
 - Resend para correo.
 
 ## Resultado
 
-Un portafolio autogestionable en [dannycuevas.com](https://www.dannycuevas.com/): el fotógrafo administra sus álbumes desde un panel privado mientras el sitio público presenta su trabajo con tipado de extremo a extremo.
+Un portafolio autogestionable en [dannycuevas.com](https://www.dannycuevas.com/): el fotógrafo administra sus álbumes desde un panel privado mientras el sitio público presenta su trabajo, con tipado de extremo a extremo.

@@ -1,14 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Mail } from "lucide-react";
-import { FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { siteConfig } from "@/data/site";
 import { PreviewSection } from "./PreviewSection";
 
 export const ContactCta = async () => {
   const t = await getTranslations("home");
-  const whatsappHref = siteConfig.whatsappNumber
-    ? `https://wa.me/${siteConfig.whatsappNumber}`
-    : undefined;
   const link =
     "text-foreground-muted hover:text-foreground inline-flex items-center gap-1.5 font-mono text-sm transition-colors";
 
@@ -28,14 +25,17 @@ export const ContactCta = async () => {
             {siteConfig.email}
           </a>
         </li>
-        {whatsappHref && (
-          <li>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={link}>
-              <FaWhatsapp className="h-4 w-4" aria-hidden />
-              WhatsApp
-            </a>
-          </li>
-        )}
+        <li>
+          <a
+            href={siteConfig.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link}
+          >
+            <FaGithub className="h-4 w-4" aria-hidden />
+            GitHub
+          </a>
+        </li>
         {siteConfig.socials.linkedin && (
           <li>
             <a

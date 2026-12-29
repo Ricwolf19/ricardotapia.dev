@@ -39,7 +39,7 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
             >
               <Image
                 src={src}
-                alt={`${title} — ${i + 1}`}
+                alt={`${title} (${i + 1})`}
                 fill
                 sizes="(max-width: 640px) 50vw, 300px"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"

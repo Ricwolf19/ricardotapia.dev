@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
+import { localizePath } from "@/i18n/pathnames";
 import es from "../../messages/es.json";
 import en from "../../messages/en.json";
 
 /** Absolute URL for a site-root path ("/sitemap.xml", "/logo.svg"). */
 export const absoluteUrl = (path = ""): string => `${siteConfig.url}${path}`;
 
-/** Absolute URL for a locale-prefixed path (`path` is locale-agnostic: "",
- * "/projects", "/projects/metri-info"). */
+/**
+ * Public, locale-prefixed path for an internal one: ("es", "/projects/metri-info")
+ * → "/es/proyectos/metri-info". `path` is the route's internal name ("",
+ * "/projects", "/projects/metri-info"); the translation comes from i18n/pathnames.
+ */
+export const localePath = (locale: string, path = ""): string =>
+  `/${locale}${localizePath(locale, path)}`;
+
+/** Absolute URL of `localePath`: what canonicals, hreflang and the sitemap use. */
 export const localeUrl = (locale: string, path = ""): string =>
-  `${siteConfig.url}/${locale}${path}`;
+  `${siteConfig.url}${localePath(locale, path)}`;
 
 /**
  * hreflang map for a locale-agnostic path. Language-only codes (`es`, not
@@ -40,6 +48,16 @@ export const ogLocale = (locale: string) => (locale === "es" ? "es_MX" : "en_US"
 export const ogAlternateLocale = (locale: string) => (locale === "es" ? "en_US" : "es_MX");
 
 /**
+ * The id every card's `generateImageMetadata` returns, and the route param Next
+ * keeps it in. `generateStaticParams` must name that param too, or Next draws the
+ * card on the first request instead of at build.
+ */
+export const OG_CARD_ID = "card";
+export const OG_CARD_PARAM = { __metadata_id__: OG_CARD_ID } as const;
+/** Where Next serves a segment's card. Without the id the address is a 404. */
+export const ogCardPath = (path = ""): string => `${path}/opengraph-image/${OG_CARD_ID}`;
+
+/**
  * The per-locale site card ([locale]/opengraph-image.tsx), stated explicitly
  * because declaring `openGraph` in a segment drops the image Next injected.
  * Routes that own an `opengraph-image.tsx` must NOT restate it (pass
@@ -47,12 +65,12 @@ export const ogAlternateLocale = (locale: string) => (locale === "es" ? "en_US" 
  */
 export const defaultOgImage = (locale: string) =>
   ({
-    url: localeUrl(locale, siteConfig.ogImage),
+    url: localeUrl(locale, ogCardPath()),
     width: 1200,
     height: 630,
     // Same role string the <title> and the card itself use (messages, not getTranslations:
     // this also runs during metadata resolution).
-    alt: `${siteConfig.name} — ${(locale === "en" ? en : es).home.intro.role}`,
+    alt: `${siteConfig.name} | ${(locale === "en" ? en : es).home.intro.role}`,
   }) as const;
 
 interface PageMeta {

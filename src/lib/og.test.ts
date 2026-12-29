@@ -1,12 +1,17 @@
 import { describe, it, expect } from "vitest";
+import { workProjects } from "@/data/projects";
+import { sections } from "@/data/sections";
 import {
-  truncate,
-  headingSize,
   charsPerLine,
+  COLUMN_WIDTH,
+  fitChips,
+  FULL_WIDTH,
+  headingSize,
+  lineCount,
   MONO_GLYPH,
-  SUBTITLE_SIZE,
-  SUBTITLE_MAX_LINES,
+  truncate,
 } from "@/lib/og";
+import { pageCard, projectCard } from "@/lib/og-pages";
 
 /**
  * Satori silently draws past the canvas edge instead of wrapping or shrinking,
@@ -39,34 +44,54 @@ describe("truncate", () => {
   });
 });
 
+describe("lineCount", () => {
+  it("breaks between words, never inside one", () => {
+    expect(lineCount("aaaa bbbb cccc", 9)).toBe(2);
+    expect(lineCount("aaaa bbbb cccc", 14)).toBe(1);
+  });
+});
+
 describe("headingSize", () => {
-  it("shrinks monotonically as the title grows", () => {
-    const short = headingSize("Metri");
-    const medium = headingSize("Corporativo Fiscal Nacional");
-    const long = headingSize("A Very Long Project Title That Keeps Going On");
-    expect(short).toBeGreaterThan(medium);
-    expect(medium).toBeGreaterThan(long);
+  it.each([COLUMN_WIDTH, FULL_WIDTH])("never grows with a longer title (width %i)", (width) => {
+    const sizes = ["Metri", "Corporativo Fiscal", "Honeywell: plataforma interna de planta"].map(
+      (t) => headingSize(t, width),
+    );
+    expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
   });
 
-  it("keeps every real project title within two rendered lines", () => {
-    const titles = ["Metri", "Corporativo Fiscal", "Agates From Mexico", "Facturalandia"];
-    for (const title of titles) {
-      const size = headingSize(title);
-      expect(title.length).toBeLessThanOrEqual(charsPerLine(size, MONO_GLYPH) * 2);
+  /** A word wider than its column runs under the image beside it. */
+  it("keeps every word of every real title inside its column", () => {
+    for (const locale of ["es", "en"]) {
+      const titles = [
+        ...sections.map((s) => pageCard(s.key, locale).title),
+        ...workProjects.map((p) => projectCard(p, locale).title),
+      ];
+      for (const title of titles) {
+        const perLine = charsPerLine(
+          headingSize(title, COLUMN_WIDTH),
+          MONO_GLYPH - 0.03,
+          COLUMN_WIDTH,
+        );
+        for (const word of title.split(" ")) expect(word.length).toBeLessThanOrEqual(perLine);
+        expect(lineCount(title, perLine)).toBeLessThanOrEqual(3);
+      }
     }
   });
 });
 
-describe("charsPerLine", () => {
-  it("allows fewer characters as the font grows", () => {
-    expect(charsPerLine(24)).toBeGreaterThan(charsPerLine(SUBTITLE_SIZE));
-    expect(charsPerLine(SUBTITLE_SIZE)).toBeGreaterThan(charsPerLine(108));
+describe("fitChips", () => {
+  it("keeps short chips in order", () => {
+    expect(fitChips(["React", "Node.js"], COLUMN_WIDTH)).toEqual(["React", "Node.js"]);
   });
 
-  it("bounds the subtitle to its configured line budget", () => {
-    const budget = charsPerLine(SUBTITLE_SIZE) * SUBTITLE_MAX_LINES;
-    const tagline =
-      "Plataforma operativa interna de un despacho fiscal: 13 apps, expediente digital cifrado, 2FA y pizarra colaborativa en tiempo real, con auditoría completa.";
-    expect(truncate(tagline, budget).length).toBeLessThanOrEqual(budget + 1);
+  it("never shows more than five", () => {
+    expect(fitChips(["a", "b", "c", "d", "e", "f", "g"], FULL_WIDTH)).toHaveLength(5);
+  });
+
+  it("drops the chips that would run past the column", () => {
+    const long = ["Honeywell Intelligrated", "Corporativo Fiscal Nacional", "PibyteLabs", "SID"];
+    const kept = fitChips(long, COLUMN_WIDTH);
+    expect(kept.length).toBeLessThan(long.length);
+    expect(kept).toEqual(long.slice(0, kept.length));
   });
 });

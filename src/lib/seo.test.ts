@@ -39,11 +39,14 @@ describe("localeUrl", () => {
     { locale: "es", path: undefined, expected: `${siteConfig.url}/es` },
     { locale: "es", path: "", expected: `${siteConfig.url}/es` },
     { locale: "en", path: "/projects", expected: `${siteConfig.url}/en/projects` },
+    { locale: "es", path: "/projects", expected: `${siteConfig.url}/es/proyectos` },
     {
       locale: "es",
       path: "/projects/metri-info",
-      expected: `${siteConfig.url}/es/projects/metri-info`,
+      expected: `${siteConfig.url}/es/proyectos/metri-info`,
     },
+    // File-convention routes keep their internal path.
+    { locale: "es", path: "/opengraph-image", expected: `${siteConfig.url}/es/opengraph-image` },
   ];
 
   it.each(cases)("$locale + '$path' -> $expected", ({ locale, path, expected }) => {
@@ -132,7 +135,8 @@ describe("pageMetadata", () => {
     const meta = pageMetadata("en", "/now");
     const og = (meta.openGraph?.images as { url: string }[])[0]?.url;
     expect(og).toBe(defaultOgImage("en").url);
-    expect(og).toContain("/en/opengraph-image");
+    // Without the id at the end, the address is a 404.
+    expect(og).toBe(`${siteConfig.url}/en/opengraph-image/card`);
     expect(meta.twitter?.images).toEqual([og]);
   });
 

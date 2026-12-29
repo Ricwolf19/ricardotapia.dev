@@ -1,9 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { ChevronRight } from "lucide-react";
-import { Link } from "@/i18n/routing";
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { breadcrumbSchema, type BreadcrumbItem } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { localePath } from "@/lib/seo";
 
 export type Crumb = BreadcrumbItem;
 
@@ -30,8 +31,10 @@ export const Breadcrumbs = async ({ locale, trail }: BreadcrumbsProps) => {
         {items.map((c, i) => (
           <li key={c.path} className="flex items-center gap-1.5">
             {i < last ? (
+              // A crumb holds a concrete path ("/projects/metri-info"), so it links through
+              // the same localePath as its JSON-LD item rather than a typed i18n href.
               <Link
-                href={c.path === "" ? "/" : c.path}
+                href={localePath(locale, c.path)}
                 className="hover:text-foreground transition-colors"
               >
                 {c.name}

@@ -8,7 +8,10 @@ import {
   collectionPageSchema,
   creativeWorkSchema,
   breadcrumbSchema,
+  sectionPageSchema,
 } from "@/lib/schema";
+import { sections } from "@/data/sections";
+import { sectionMetadata } from "@/lib/sectionCopy";
 import { siteConfig } from "@/data/site";
 import { credentials, earnedCredentials } from "@/data/credentials";
 
@@ -27,9 +30,7 @@ describe("entity graph", () => {
 
   it("references the Person by @id from every page schema, never by a copy", () => {
     expect(profilePageSchema("es", "n", "d").mainEntity).toEqual({ "@id": PERSON_ID });
-    expect(
-      collectionPageSchema("es", { name: "n", description: "d", path: "/projects" }, []).about,
-    ).toEqual({
+    expect(collectionPageSchema("es", []).about).toEqual({
       "@id": PERSON_ID,
     });
     expect(
@@ -53,7 +54,7 @@ describe("personSchema", () => {
     for (const c of creds) expect(c["@type"]).toBe("EducationalOccupationalCredential");
     const names = creds.map((c) => c.name);
     for (const c of credentials.filter((x) => x.status !== "earned")) {
-      expect(names).not.toContain(c.title);
+      expect(names).not.toContain(c.title.en);
     }
   });
 
@@ -99,6 +100,29 @@ describe("creativeWorkSchema", () => {
   });
 });
 
+describe("creativeWorkSchema type", () => {
+  const work = { slug: "a", title: "A", description: "d", keywords: [] };
+
+  it("is SoftwareSourceCode only with a repository, the one type that has codeRepository", () => {
+    expect(creativeWorkSchema("en", work)["@type"]).toBe("CreativeWork");
+    expect(creativeWorkSchema("en", { ...work, repoUrl: "https://github.com/x/y" })["@type"]).toBe(
+      "SoftwareSourceCode",
+    );
+  });
+});
+
+describe("sectionPageSchema", () => {
+  it("says the same as the page's metadata", () => {
+    for (const { key } of sections) {
+      const schema = sectionPageSchema("en", key);
+      const meta = sectionMetadata(key, "en");
+      expect(schema.name).toBe(meta.title);
+      expect(schema.description).toBe(meta.description);
+      expect(schema.url).toBe(meta.alternates?.canonical);
+    }
+  });
+});
+
 describe("breadcrumbSchema", () => {
   it("numbers positions from 1 and resolves each crumb to an absolute URL", () => {
     const items = breadcrumbSchema("es", [
@@ -108,7 +132,7 @@ describe("breadcrumbSchema", () => {
 
     expect(items.map((i) => i.position)).toEqual([1, 2]);
     expect(items[0]?.item).toBe(`${siteConfig.url}/es`);
-    expect(items[1]?.item).toBe(`${siteConfig.url}/es/projects`);
+    expect(items[1]?.item).toBe(`${siteConfig.url}/es/proyectos`);
   });
 });
 
@@ -116,8 +140,7 @@ describe("collectionPageSchema", () => {
   it("reports numberOfItems consistently with the list it emits", () => {
     const schema = collectionPageSchema(
       "en",
-      { name: "Work", description: "d", path: "/projects" },
-      ["a", "b", "c"],
+      ["a", "b", "c"].map((slug) => ({ slug, name: slug.toUpperCase() })),
     );
     expect(schema.mainEntity.numberOfItems).toBe(schema.mainEntity.itemListElement.length);
     expect(schema.mainEntity.itemListElement[2]?.url).toBe(`${siteConfig.url}/en/projects/c`);

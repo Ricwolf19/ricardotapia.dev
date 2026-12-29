@@ -1,15 +1,17 @@
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/data/site";
-import { readAvatarDataUrl } from "@/lib/avatar";
 import { ogImageResponse, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { homeCard } from "@/lib/og-pages";
+import { OG_CARD_ID, OG_CARD_PARAM } from "@/lib/seo";
 import es from "../../../messages/es.json";
 import en from "../../../messages/en.json";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
+export const generateStaticParams = () =>
+  routing.locales.map((locale) => ({ locale, ...OG_CARD_PARAM }));
 
 /**
  * Read the role straight from the message files: `generateImageMetadata` runs
@@ -26,7 +28,7 @@ export const generateImageMetadata = async ({
   params: Promise<{ locale: string }>;
 }) => {
   const { locale } = await params;
-  return [{ id: "card", alt: `${siteConfig.name} — ${role(locale)}`, size, contentType }];
+  return [{ id: OG_CARD_ID, alt: `${siteConfig.name} | ${role(locale)}`, size, contentType }];
 };
 
 /**
@@ -38,13 +40,7 @@ const Image = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;
   if (!(routing.locales as readonly string[]).includes(locale)) notFound();
 
-  return ogImageResponse({
-    eyebrow: messagesFor(locale).og.portfolio,
-    title: siteConfig.name,
-    subtitle: role(locale),
-    detail: `${siteConfig.location.city}, ${siteConfig.location.countryName}`,
-    avatar: await readAvatarDataUrl(),
-  });
+  return ogImageResponse(homeCard(locale));
 };
 
 export default Image;

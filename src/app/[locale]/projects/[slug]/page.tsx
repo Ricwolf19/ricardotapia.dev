@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { serialize } from "next-mdx-remote/serialize";
-import rehypePrettyCode from "rehype-pretty-code";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, ExternalLink, Globe, Lock } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { getProjectBySlug, workProjects, splitLinks, splitApps, getLiveUrl } from "@/data/projects";
-import { getTagline, getDescription } from "@/data/localize";
+import { projectSlugs } from "@/data/projects";
+import { getCaseStudy, type CaseStudy } from "@/lib/caseStudy";
 import { pageMetadata } from "@/lib/seo";
 import { creativeWorkSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getProjectContent } from "@/lib/mdx";
-import { MdxContent } from "@/components/mdx/MdxContent";
+import { MdxBody } from "@/components/mdx/MdxBody";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { Section } from "@/components/layout/Section";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Badge } from "@/components/ui/Badge";
-import type { ProjectLink, SubApp } from "@/types";
 
-export const generateStaticParams = () => workProjects.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => projectSlugs.map((slug) => ({ slug }));
+
+/** Covers share the cards' 16:10 box; the file is scaled and cropped to it. */
+const COVER_SIZE = { width: 1600, height: 1000 };
 
 /** A list of project links (sidebar). Private links are rendered muted. */
-const LinkList = ({ links, muted = false }: { links: ProjectLink[]; muted?: boolean }) => (
+const LinkList = ({
+  links,
+  muted = false,
+}: {
+  links: CaseStudy["publicLinks"];
+  muted?: boolean;
+}) => (
   <ul className="space-y-2">
     {links.map((link) => (
       <li key={link.url}>
@@ -44,7 +50,7 @@ const LinkList = ({ links, muted = false }: { links: ProjectLink[]; muted?: bool
 );
 
 /** Expandable detail for a single monorepo app. */
-const AppDetails = ({ app }: { app: SubApp }) => (
+const AppDetails = ({ app }: { app: CaseStudy["publicApps"][number] }) => (
   <details className="group border-border bg-surface rounded-lg border p-4">
     <summary className="flex cursor-pointer items-center justify-between font-mono text-sm">
       <span>{app.name}</span>
@@ -74,13 +80,13 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> => {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(slug);
-  if (!project) return {};
+  const study = await getCaseStudy(slug, locale);
+  if (!study) return {};
   // The route owns opengraph-image.tsx / twitter-image.tsx: no images here.
   return pageMetadata(
     locale,
     `/projects/${slug}`,
-    { title: project.title, description: getTagline(project, locale) },
+    { title: study.seoTitle, description: study.seoDescription },
     { ownImage: true, type: "article" },
   );
 };
@@ -89,51 +95,35 @@ const CaseStudyPage = async ({ params }: { params: Promise<{ locale: string; slu
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const project = getProjectBySlug(slug);
-  if (!project || project.status === "internal") notFound();
+  const study = await getCaseStudy(slug, locale);
+  if (!study) notFound();
+  const { content, contribution, publicLinks, privateLinks, publicApps, privateApps } = study;
 
   const t = await getTranslations({ locale, namespace: "work.caseStudy" });
   const tStatus = await getTranslations({ locale, namespace: "status" });
   const tWork = await getTranslations({ locale, namespace: "work" });
-  const fileContent = await getProjectContent(slug, locale);
-
-  const mdxSource = fileContent
-    ? await serialize(fileContent.body, {
-        mdxOptions: {
-          rehypePlugins: [[rehypePrettyCode, { theme: "github-dark-dimmed" }]],
-        },
-      })
-    : null;
-
-  const index = workProjects.findIndex((p) => p.slug === slug);
-  const prev = index > 0 ? workProjects[index - 1] : undefined;
-  const next = index < workProjects.length - 1 ? workProjects[index + 1] : undefined;
-
-  const { publicLinks, privateLinks } = splitLinks(project.links);
-  const { publicApps, privateApps } = project.apps
-    ? splitApps(project.apps)
-    : { publicApps: [], privateApps: [] };
 
   // Per-project structured data: a CreativeWork for the case study (the breadcrumb
   // trail is emitted by <Breadcrumbs/>), so search engines can surface a rich result.
   const jsonLd = creativeWorkSchema(locale, {
     slug,
-    title: project.title,
-    description: getTagline(project, locale),
-    keywords: project.tags,
-    datePublished: project.launchDate ?? project.startDate,
-    liveUrl: getLiveUrl(project),
-    repoUrl: project.repoUrl,
+    title: study.title,
+    description: study.seoDescription,
+    image: study.cover,
+    keywords: study.keywords,
+    datePublished: study.datePublished,
+    liveUrl: study.liveUrl,
+    repoUrl: study.repoUrl,
   });
 
   return (
-    <Section wide>
+    <Section>
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         locale={locale}
         trail={[
           { name: tWork("title"), path: "/projects" },
-          { name: project.title, path: `/projects/${slug}` },
+          { name: study.title, path: `/projects/${slug}` },
         ]}
       />
 
@@ -141,37 +131,61 @@ const CaseStudyPage = async ({ params }: { params: Promise<{ locale: string; slu
         {/* Main content */}
         <article>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="accent">{project.category.toUpperCase()}</Badge>
-            <Badge variant={project.status === "production" ? "production" : "development"}>
-              {tStatus(project.status)}
+            <Badge variant="accent">{study.category.toUpperCase()}</Badge>
+            <Badge variant={study.status === "production" ? "production" : "development"}>
+              {tStatus(study.status)}
             </Badge>
           </div>
-          <h1 className="mt-4 text-3xl tracking-tight sm:text-4xl">{project.title}</h1>
-          <p className="text-foreground-muted mt-3 max-w-2xl text-lg">
-            {getTagline(project, locale)}
-          </p>
+          <h1 className="mt-4 text-3xl tracking-tight sm:text-4xl">{study.title}</h1>
+          <p className="text-foreground-muted mt-3 max-w-2xl text-lg">{study.tagline}</p>
+
+          {study.cover && (
+            <Image
+              src={study.cover}
+              alt={t("coverAlt", { title: study.title })}
+              {...COVER_SIZE}
+              priority
+              sizes="(max-width: 1024px) 100vw, 768px"
+              className="border-border mt-8 aspect-[16/10] w-full rounded-lg border object-cover"
+            />
+          )}
+
+          {contribution && (
+            <section className="border-border mt-8 rounded-lg border p-5">
+              <h2 className="text-foreground-dim font-mono text-xs tracking-widest uppercase">
+                {t("contribution")}
+              </h2>
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-3 font-mono text-sm">
+                {contribution.role}
+                {contribution.period && (
+                  <span className="text-foreground-dim text-xs">{contribution.period}</span>
+                )}
+              </p>
+              <ul className="text-foreground-muted mt-3 max-w-2xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+                {contribution.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* `lang` marks a body still served in the default locale, so neither a
               screen reader nor a crawler is told Spanish prose is English. */}
           <div
             className="prose prose-neutral dark:prose-invert mt-8 max-w-none"
-            lang={fileContent && fileContent.locale !== locale ? fileContent.locale : undefined}
+            lang={content.locale !== locale ? content.locale : undefined}
           >
-            {mdxSource ? (
-              <MdxContent source={mdxSource} />
-            ) : (
-              <p className="text-foreground-muted">{getDescription(project, locale)}</p>
-            )}
+            <MdxBody source={content.body} />
           </div>
 
-          {project.gallery && project.gallery.length > 0 && (
+          {study.gallery.length > 0 && (
             <section className="mt-12">
               <h2 className="mb-4 font-mono text-2xl tracking-tight">{t("gallery")}</h2>
-              <ProjectGallery title={project.title} images={project.gallery} />
+              <ProjectGallery title={study.title} images={study.gallery} />
             </section>
           )}
 
-          {project.isMonorepo && (publicApps.length > 0 || privateApps.length > 0) && (
+          {(publicApps.length > 0 || privateApps.length > 0) && (
             <section className="mt-12">
               <h2 className="mb-4 font-mono text-2xl tracking-tight">{t("subApps")}</h2>
 
@@ -207,15 +221,15 @@ const CaseStudyPage = async ({ params }: { params: Promise<{ locale: string; slu
         </article>
 
         {/* Meta sidebar */}
-        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          {project.noLinkReason && publicLinks.length === 0 && privateLinks.length === 0 && (
+        <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          {study.noLinkReason && (
             <div>
               <h2 className="text-foreground-dim mb-3 font-mono text-xs tracking-widest uppercase">
                 {t("links")}
               </h2>
               <p className="text-foreground-muted inline-flex items-start gap-1.5 text-sm">
                 <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-                {t(`noLinks.${project.noLinkReason}`)}
+                {t(`noLinks.${study.noLinkReason}`)}
               </p>
             </div>
           )}
@@ -252,33 +266,33 @@ const CaseStudyPage = async ({ params }: { params: Promise<{ locale: string; slu
               {t("stack")}
             </h2>
             <div className="flex flex-wrap gap-1.5">
-              {project.technologies.map((tech) => (
+              {study.technologies.map((tech) => (
                 <Badge key={tech.slug}>{tech.name}</Badge>
               ))}
             </div>
           </div>
-        </aside>
+        </div>
       </div>
 
       {/* Prev / Next */}
       <nav className="border-border mt-16 flex items-center justify-between gap-4 border-t pt-8">
-        {prev ? (
+        {study.prev ? (
           <Link
-            href={`/projects/${prev.slug}`}
+            href={{ pathname: "/projects/[slug]", params: { slug: study.prev.slug } }}
             className="text-foreground-muted hover:text-foreground inline-flex items-center gap-1.5 font-mono text-sm"
           >
             <ArrowLeft className="h-4 w-4" />
-            {prev.title}
+            {study.prev.title}
           </Link>
         ) : (
           <span />
         )}
-        {next ? (
+        {study.next ? (
           <Link
-            href={`/projects/${next.slug}`}
+            href={{ pathname: "/projects/[slug]", params: { slug: study.next.slug } }}
             className="text-foreground-muted hover:text-foreground inline-flex items-center gap-1.5 font-mono text-sm"
           >
-            {next.title}
+            {study.next.title}
             <ArrowRight className="h-4 w-4" />
           </Link>
         ) : (

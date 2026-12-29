@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import type { Project } from "@/types";
+import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
 
 interface ProjectThumbnailProps {
@@ -13,12 +15,12 @@ interface ProjectThumbnailProps {
 
 /**
  * Project thumbnail, ready for real images.
- * - If `project.thumbnailReady` is true: renders next/image (local or R2).
+ * - If `project.thumbnailReady` is true: renders next/image.
  * - Otherwise: a programmatic monochrome placeholder (halftone + title).
  *
  * To attach a real image: place it at `public/images/projects/<slug>/cover.{jpg,png}`
- * (or an R2 URL in `thumbnail`) and set `thumbnailReady: true` in
- * `src/data/projects.ts`. A test fails if the flag is set without the file.
+ * (16:10) and set `thumbnailReady: true` in `src/data/projects/<slug>.ts`. The
+ * case-study page then shows it too. A test fails if the file is missing.
  */
 export const ProjectThumbnail = ({
   project,
@@ -27,12 +29,14 @@ export const ProjectThumbnail = ({
   sizes = "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw",
   compact = false,
 }: ProjectThumbnailProps) => {
+  const title = localize(project.title, useLocale());
+
   if (project.thumbnailReady) {
     return (
       <div className={cn("relative overflow-hidden", className)}>
         <Image
           src={project.thumbnail}
-          alt={project.title}
+          alt={title}
           fill
           priority={priority}
           sizes={sizes}
@@ -56,7 +60,7 @@ export const ProjectThumbnail = ({
           compact ? "line-clamp-3 text-[0.7rem]" : "px-3 text-sm sm:text-base",
         )}
       >
-        {project.title}
+        {title}
       </span>
     </div>
   );

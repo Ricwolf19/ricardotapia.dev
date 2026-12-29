@@ -1,23 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
 import { useRouter, usePathname } from "@/i18n/routing";
-import { navEntries } from "@/data/nav";
+import { sections } from "@/data/sections";
 import { workProjects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { useOverlayLayer } from "@/components/overlay/overlayStack";
 import { lockBodyScroll, unlockBodyScroll } from "@/components/overlay/scrollLock";
 import { useFocusTrap } from "@/components/overlay/useFocusTrap";
 import { useOverlayTransition } from "@/components/overlay/useOverlayTransition";
+import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "./command-palette-event";
 
 type Item = { id: string; group: string; label: string; hint?: string; run: () => void };
+type Href = Parameters<ReturnType<typeof useRouter>["push"]>[0];
 
 /**
  * ⌘K / Ctrl+K command palette: jump to a page or a case study, switch theme or
@@ -48,13 +50,13 @@ export const CommandPalette = () => {
   }, []);
 
   const items = useMemo<Item[]>(() => {
-    const go = (href: string) => () => {
+    const go = (href: Href) => () => {
       close();
       router.push(href);
     };
     const pages: Item[] = [
       { id: "home", group: t("groups.pages"), label: tNav("home"), run: go("/") },
-      ...navEntries.map((e) => ({
+      ...sections.map((e) => ({
         id: e.href,
         group: t("groups.pages"),
         label: tNav(e.key),
@@ -64,9 +66,9 @@ export const CommandPalette = () => {
     const projects: Item[] = workProjects.map((p) => ({
       id: `project-${p.slug}`,
       group: t("groups.projects"),
-      label: p.title,
+      label: localize(p.title, locale),
       hint: p.category,
-      run: go(`/projects/${p.slug}`),
+      run: go({ pathname: "/projects/[slug]", params: { slug: p.slug } }),
     }));
     const actions: Item[] = [
       {
@@ -153,9 +155,13 @@ export const CommandPalette = () => {
       window.removeEventListener("keydown", onKey, true);
       unlockBodyScroll();
     };
-  }, [open, filtered, cursor, layer]);
+  }, [open, filtered, cursor, layer, close]);
 
   useEffect(() => setCursor(0), [query]);
+
+  useEffect(() => {
+    if (open) document.getElementById(`palette-${cursor}`)?.scrollIntoView({ block: "nearest" });
+  }, [open, cursor]);
 
   if (!mounted) return null;
 
@@ -183,6 +189,11 @@ export const CommandPalette = () => {
           <Search className="text-foreground-dim h-4 w-4 shrink-0" aria-hidden />
           <input
             data-autofocus
+            role="combobox"
+            aria-expanded
+            aria-controls="palette-list"
+            aria-autocomplete="list"
+            aria-activedescendant={filtered[cursor] ? `palette-${cursor}` : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("placeholder")}
@@ -193,9 +204,17 @@ export const CommandPalette = () => {
             esc
           </kbd>
         </div>
-        <ul role="listbox" className="max-h-[50vh] overflow-y-auto py-2">
+        <ul
+          id="palette-list"
+          role="listbox"
+          aria-label={t("title")}
+          className="max-h-[50vh] overflow-y-auto py-2"
+        >
           {filtered.length === 0 && (
-            <li className="text-foreground-dim px-4 py-6 text-center font-mono text-sm">
+            <li
+              role="presentation"
+              className="text-foreground-dim px-4 py-6 text-center font-mono text-sm"
+            >
               {t("empty")}
             </li>
           )}
@@ -203,18 +222,24 @@ export const CommandPalette = () => {
             const showGroup = item.group !== lastGroup;
             lastGroup = item.group;
             return (
-              <li key={item.id} role="option" aria-selected={i === cursor}>
+              <Fragment key={item.id}>
                 {showGroup && (
-                  <p className="text-foreground-dim px-4 pt-2 pb-1 font-mono text-[10px] tracking-widest uppercase">
+                  <li
+                    role="presentation"
+                    className="text-foreground-dim px-4 pt-2 pb-1 font-mono text-[10px] tracking-widest uppercase"
+                  >
                     {item.group}
-                  </p>
+                  </li>
                 )}
-                <button
-                  type="button"
+                {/* Focus stays in the input; the arrows move `aria-activedescendant`. */}
+                <li
+                  id={`palette-${i}`}
+                  role="option"
+                  aria-selected={i === cursor}
                   onMouseEnter={() => setCursor(i)}
                   onClick={item.run}
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 px-4 py-2 text-left font-mono text-sm transition-colors",
+                    "flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2 text-left font-mono text-sm transition-colors",
                     i === cursor ? "bg-surface-elevated text-foreground" : "text-foreground-muted",
                   )}
                 >
@@ -225,8 +250,8 @@ export const CommandPalette = () => {
                     )}
                     {i === cursor && <ArrowRight className="h-3.5 w-3.5" aria-hidden />}
                   </span>
-                </button>
-              </li>
+                </li>
+              </Fragment>
             );
           })}
         </ul>

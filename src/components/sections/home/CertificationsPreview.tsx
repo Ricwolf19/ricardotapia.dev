@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { credentialHighlights } from "@/data/credentials";
-import { getCredentialIssuer, getCredentialTitle } from "@/data/localize";
+import { localize } from "@/lib/localize";
 import { CredentialStatusBadge } from "@/components/sections/CredentialStatusBadge";
 import { PreviewSection } from "./PreviewSection";
 
@@ -21,10 +21,8 @@ export const CertificationsPreview = async () => {
         {credentialHighlights.map((c) => (
           <li key={c.id} className="flex items-start justify-between gap-4 py-3">
             <span className="min-w-0">
-              <span className="block font-mono text-sm">{getCredentialTitle(c, locale)}</span>
-              <span className="text-foreground-muted block text-xs">
-                {getCredentialIssuer(c, locale)}
-              </span>
+              <span className="block font-mono text-sm">{localize(c.title, locale)}</span>
+              <span className="text-foreground-muted block text-xs">{c.issuer}</span>
             </span>
             <CredentialStatusBadge status={c.status} className="shrink-0" />
           </li>

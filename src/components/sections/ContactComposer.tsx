@@ -3,33 +3,28 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Mail, MessageSquare, Tag, User } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { Label } from "@/components/ui/Label";
 import { Button } from "@/components/ui/Button";
 import type { ContactSubject } from "@/types";
-
-const SUBJECTS: ContactSubject[] = ["project", "consulting", "collaboration", "other"];
+import { contactSubjects } from "@/data/constants";
 
 interface ContactComposerProps {
   /** Destination email (Ricardo's inbox). */
   email: string;
-  /** International WhatsApp number without `+`, if configured. */
-  whatsappNumber?: string;
 }
 
 /**
  * Contact composer used when email delivery (Resend) is not configured.
  *
  * Instead of a server-backed form that can't send, the visitor writes their
- * message here and hands it off to a real channel with the text pre-filled:
- * WhatsApp, or email (Gmail's web composer on desktop, the `mailto:` handler on
- * touch devices). Nothing is submitted to the server — the message travels in
- * the chosen channel's URL, so it always works.
+ * message here and it opens in their email app with the text pre-filled: Gmail's
+ * web composer on desktop, the `mailto:` handler on touch devices. Nothing is
+ * submitted to the server, so it always works.
  */
-export const ContactComposer = ({ email, whatsappNumber }: ContactComposerProps) => {
+export const ContactComposer = ({ email }: ContactComposerProps) => {
   const t = useTranslations("contact");
   const [name, setName] = useState("");
   const [subject, setSubject] = useState<ContactSubject>("project");
@@ -38,8 +33,8 @@ export const ContactComposer = ({ email, whatsappNumber }: ContactComposerProps)
   const ready = message.trim().length > 0;
 
   const subjectLabel = t(`form.subjects.${subject}`);
-  const signature = name.trim() ? `\n\n— ${name.trim()}` : "";
-  const emailSubject = `[ricardotapia.dev] ${subjectLabel}${name.trim() ? ` — ${name.trim()}` : ""}`;
+  const signature = name.trim() ? `\n\n${name.trim()}` : "";
+  const emailSubject = `[ricardotapia.dev] ${subjectLabel}${name.trim() ? `: ${name.trim()}` : ""}`;
   const emailBody = `${message.trim()}${signature}`;
 
   const openEmail = (e: FormEvent<HTMLFormElement>) => {
@@ -53,13 +48,6 @@ export const ContactComposer = ({ email, whatsappNumber }: ContactComposerProps)
       ? `mailto:${email}?subject=${su}&body=${body}`
       : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${su}&body=${body}`;
     window.open(href, "_blank", "noopener,noreferrer");
-  };
-
-  const openWhatsApp = () => {
-    if (!ready || !whatsappNumber) return;
-    const greeting = name.trim() ? `Hola Ricardo, soy ${name.trim()}.` : "Hola Ricardo.";
-    const text = encodeURIComponent(`${greeting} (${subjectLabel})\n\n${message.trim()}`);
-    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -92,7 +80,7 @@ export const ContactComposer = ({ email, whatsappNumber }: ContactComposerProps)
           value={subject}
           onChange={(e) => setSubject(e.target.value as ContactSubject)}
         >
-          {SUBJECTS.map((s) => (
+          {contactSubjects.map((s) => (
             <option key={s} value={s}>
               {t(`form.subjects.${s}`)}
             </option>
@@ -117,13 +105,7 @@ export const ContactComposer = ({ email, whatsappNumber }: ContactComposerProps)
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {whatsappNumber && (
-          <Button type="button" onClick={openWhatsApp} disabled={!ready}>
-            <FaWhatsapp className="h-4 w-4" />
-            {t("composer.whatsappBtn")}
-          </Button>
-        )}
-        <Button type="submit" disabled={!ready} variant={whatsappNumber ? "secondary" : "primary"}>
+        <Button type="submit" disabled={!ready}>
           <Mail className="h-4 w-4" />
           {t("composer.emailBtn")}
         </Button>

@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { education } from "@/data/education";
-import { getEducationDegree } from "@/data/localize";
+import { localize } from "@/lib/localize";
 import { Badge } from "@/components/ui/Badge";
 import { formatDateRange } from "@/lib/utils";
 
@@ -22,9 +22,7 @@ export const EducationTimeline = () => {
             {edu.isCurrent && <Badge variant="production">{t("current")}</Badge>}
           </div>
 
-          <h3 className="mt-2 font-mono text-lg tracking-tight">
-            {getEducationDegree(edu, locale)}
-          </h3>
+          <h3 className="mt-2 font-mono text-lg tracking-tight">{localize(edu.degree, locale)}</h3>
 
           <p className="text-foreground-dim text-xs">{edu.school}</p>
         </li>

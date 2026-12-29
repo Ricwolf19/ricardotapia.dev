@@ -16,7 +16,7 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => (
     <CommandPalette />
     <Sidebar />
     <MobileNav />
-    <div id={APP_SHELL_ID} className="flex min-h-screen flex-col lg:pl-56">
+    <div id={APP_SHELL_ID} className="flex min-h-screen flex-col lg:pl-(--sidebar-width)">
       <main id={MAIN_ID} className="flex-1">
         {children}
       </main>

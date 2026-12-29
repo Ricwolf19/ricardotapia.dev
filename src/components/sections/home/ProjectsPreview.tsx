@@ -3,7 +3,7 @@ import { featuredProjects } from "@/data/projects";
 import { ProjectRow } from "@/components/sections/ProjectRow";
 import { PreviewSection } from "./PreviewSection";
 
-/** Public-access work only (live sites or repos), so every row opens right away. */
+/** Featured work; a private project's row leads to its case study only. */
 export const ProjectsPreview = async () => {
   const t = await getTranslations("home");
 

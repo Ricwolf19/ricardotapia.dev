@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { siteConfig } from "@/data/site";
 import { DocumentButton } from "@/components/sections/DocumentButton";
-import { formatPhone } from "@/lib/utils";
 import { CommandPaletteTrigger } from "./CommandPaletteTrigger";
 import { CopyRow } from "./CopyRow";
 import { ThemeToggle } from "./ThemeToggle";
@@ -9,7 +8,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 
 const Group = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="flex flex-col gap-2">
-    <h3 className="text-foreground-dim font-mono text-[10px] tracking-widest uppercase">{title}</h3>
+    <h2 className="text-foreground-dim font-mono text-[10px] tracking-widest uppercase">{title}</h2>
     {children}
   </section>
 );
@@ -26,10 +25,8 @@ export const NavUtilities = () => {
   const github = siteConfig.socials.github;
   const githubHandle = `@${github.split("/").filter(Boolean).pop() ?? ""}`;
   const linkedin = siteConfig.socials.linkedin;
-  const linkedinHandle = linkedin
-    ? `/in/${linkedin.split("/in/")[1]?.replace(/\/$/, "") ?? ""}`
-    : undefined;
-  const phone = siteConfig.whatsappNumber ? formatPhone(siteConfig.whatsappNumber) : undefined;
+  // The row is labelled LinkedIn already; the bare handle fits without truncating.
+  const linkedinHandle = linkedin ? linkedin.split("/in/")[1]?.replace(/\/$/, "") : undefined;
   const site = siteConfig.url.replace(/^https?:\/\//, "");
 
   return (
@@ -47,23 +44,15 @@ export const NavUtilities = () => {
           label={t("email")}
           value={siteConfig.email}
           href={`mailto:${siteConfig.email}`}
+          copyLabel={t("copy")}
           copiedLabel={t("copied")}
           openLabel={t("open")}
         />
-        {phone && siteConfig.whatsappNumber && (
-          <CopyRow
-            label={t("phone")}
-            value={phone}
-            copyValue={`+${siteConfig.whatsappNumber}`}
-            href={`https://wa.me/${siteConfig.whatsappNumber}`}
-            copiedLabel={t("copied")}
-            openLabel={t("open")}
-          />
-        )}
         <CopyRow
           label={t("site")}
           value={site}
           copyValue={siteConfig.url}
+          copyLabel={t("copy")}
           copiedLabel={t("copied")}
         />
       </Group>
@@ -75,6 +64,7 @@ export const NavUtilities = () => {
           value={githubHandle}
           copyValue={github}
           href={github}
+          copyLabel={t("copy")}
           copiedLabel={t("copied")}
           openLabel={t("open")}
         />
@@ -84,6 +74,7 @@ export const NavUtilities = () => {
             value={linkedinHandle}
             copyValue={linkedin}
             href={linkedin}
+            copyLabel={t("copy")}
             copiedLabel={t("copied")}
             openLabel={t("open")}
           />

@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, Boxes, Globe, ShoppingCart, Smartphone } from "lucide-react";
+import { ArrowRight, Bot, Boxes, Globe, ShoppingCart, Smartphone, Workflow } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { siteConfig } from "@/data/site";
 import { Avatar } from "@/components/ui/Avatar";
@@ -12,6 +12,8 @@ const SERVICES = [
   { key: "ecommerce", Icon: ShoppingCart },
   { key: "erp", Icon: Boxes },
   { key: "mobile", Icon: Smartphone },
+  { key: "ai", Icon: Bot },
+  { key: "automation", Icon: Workflow },
 ] as const;
 
 /**
@@ -32,7 +34,7 @@ export const Intro = async () => {
 
       <span className="border-border text-foreground-muted mt-4 inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs">
         <span className="relative flex h-2 w-2">
-          <span className="bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
+          <span className="bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" />
           <span className="bg-success relative inline-flex h-2 w-2 rounded-full" />
         </span>
         {t("available")}
@@ -40,7 +42,7 @@ export const Intro = async () => {
 
       <p className="text-foreground-muted mt-6 max-w-2xl leading-relaxed">{t("bio")}</p>
 
-      <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2">
+      <ul className="stagger mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
         {SERVICES.map(({ key, Icon }, i) => (
           <li key={key} className="flex gap-3" style={{ "--i": i } as React.CSSProperties}>
             <span className="border-border text-foreground flex size-8 shrink-0 items-center justify-center rounded-md border">

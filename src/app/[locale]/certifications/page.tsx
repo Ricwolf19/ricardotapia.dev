@@ -4,8 +4,10 @@ import { earnedCredentials, upcomingCredentials } from "@/data/credentials";
 import { Section } from "@/components/layout/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CredentialsGrid } from "@/components/sections/CredentialsGrid";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { pageMetadata } from "@/lib/seo";
+import { sectionPageSchema } from "@/lib/schema";
+import { sectionMetadata } from "@/lib/sectionCopy";
 
 export const generateMetadata = async ({
   params,
@@ -13,11 +15,7 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "certifications" });
-  return pageMetadata(locale, "/certifications", {
-    title: t("title"),
-    description: t("subtitle"),
-  });
+  return sectionMetadata("certifications", locale);
 };
 
 const CertificationsPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
@@ -27,6 +25,7 @@ const CertificationsPage = async ({ params }: { params: Promise<{ locale: string
 
   return (
     <Section>
+      <JsonLd data={sectionPageSchema(locale, "certifications")} />
       <Breadcrumbs locale={locale} trail={[{ name: t("title"), path: "/certifications" }]} />
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 

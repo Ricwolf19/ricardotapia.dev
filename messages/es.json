@@ -19,20 +19,20 @@
     "copied": "Copiado",
     "open": "Abrir",
     "email": "Correo",
-    "phone": "WhatsApp",
     "site": "Sitio",
     "groups": {
       "documents": "Documentos",
       "contact": "Contacto",
       "social": "Redes"
-    }
+    },
+    "copy": "Copiar"
   },
   "home": {
     "intro": {
-      "role": "Desarrollador de Software Multiplataforma",
-      "description": "Diseño y desarrollo software a medida para empresas: ERP, e-commerce, plataformas y aplicaciones web.",
-      "bio": "Desarrollador full-stack en Chihuahua, México, con más de 3 años construyendo sistemas en producción: ERP, SaaS de facturación electrónica, e-commerce y plataformas institucionales. En PibyteLabs mantengo el ecosistema interno de paquetes TypeScript y soy autor de dos paquetes open source publicados en npm (listkit y uploaderkit). En móvil mantengo una app React Native/Expo en beta abierta, con sincronización offline-first diseñada de extremo a extremo.",
-      "available": "Disponible para nuevos proyectos",
+      "role": "Ingeniero de Software Full-Stack",
+      "description": "Ingeniero de software full-stack: ERP, facturación electrónica, e-commerce, apps móviles e IA aplicada con TypeScript, React, Next.js y Node.js.",
+      "bio": "Ingeniero de software full-stack en Chihuahua, México, con 3 años de experiencia construyendo SaaS multi-tenant, facturación electrónica y sistemas ERP en producción. Trabajo del modelo de datos al despliegue con TypeScript, React, Next.js, Node.js y PostgreSQL, y uso agentes de IA todos los días, revisando y probando lo que producen. Disponible para equipos remotos en horario de Estados Unidos.",
+      "available": "Disponible para empleo remoto y proyectos",
       "ctaContact": "Hablemos"
     },
     "sections": {
@@ -48,44 +48,48 @@
         "title": "Experiencia reciente"
       },
       "stack": {
-        "title": "Herramientas que uso"
+        "title": "Herramientas con las que trabajo"
       },
       "certifications": {
         "title": "Credenciales"
       }
     },
     "contactCta": {
-      "title": "¿Tienes un proyecto?",
-      "text": "Cuéntame qué necesitas construir y lo conversamos con calma.",
+      "title": "¿Tienes un proyecto o una vacante?",
+      "text": "Cuéntame qué necesitas construir o qué perfil buscas y lo conversamos.",
       "cta": "ir a contacto"
     },
-    "featured": {
-      "viewLive": "Ver app",
-      "viewRepo": "Ver repo",
-      "comingSoon": "Próximamente"
-    },
     "expertise": {
-      "label": "// qué hago",
-      "title": "Diseño y construyo sistemas de software completos",
-      "intro": "Me hago cargo del producto de extremo a extremo —arquitectura, desarrollo, base de datos y deploy— priorizando soluciones mantenibles que resuelven problemas reales de negocio.",
       "services": {
         "web": {
-          "title": "Plataformas web & SaaS",
-          "desc": "Aplicaciones web y productos SaaS a medida con Next.js y React, de la arquitectura al deploy."
+          "title": "Plataformas web y SaaS",
+          "desc": "Aplicaciones web y productos SaaS a medida con Next.js y React, de la arquitectura al despliegue."
         },
         "ecommerce": {
           "title": "E-commerce",
-          "desc": "Tiendas en línea con pagos, envíos, catálogo y panel administrativo con control de acceso por roles."
+          "desc": "Tiendas en línea con pagos, envíos, catálogo y panel administrativo con permisos por rol."
         },
         "erp": {
-          "title": "Sistemas ERP & internos",
-          "desc": "Monorepos y sistemas operativos: inventario, facturación electrónica CFDI, ventas y producción."
+          "title": "ERP y sistemas internos",
+          "desc": "Sistemas para operar el negocio: inventario, compras, ventas, producción y facturación electrónica CFDI."
         },
         "mobile": {
           "title": "Aplicaciones móviles",
-          "desc": "Apps móviles offline-first con React Native y Expo, con datos siempre disponibles."
+          "desc": "Apps con React Native y Expo que funcionan sin conexión y se sincronizan al volver la red."
+        },
+        "ai": {
+          "title": "IA aplicada y agentes",
+          "desc": "Funciones con LLMs dentro del producto: asistentes que usan herramientas y consultan datos reales, con permisos y límites de gasto."
+        },
+        "automation": {
+          "title": "Automatización y datos",
+          "desc": "Pipelines de datos, integraciones entre sistemas y reportes que antes eran manuales."
         }
       }
+    },
+    "featured": {
+      "viewLive": "Ver app",
+      "viewRepo": "Ver repo"
     }
   },
   "work": {
@@ -106,22 +110,20 @@
     "internalOnly": "Uso interno",
     "empty": "No hay proyectos en esta categoría.",
     "caseStudy": {
-      "backToWork": "Volver a proyectos",
+      "contribution": "Mi contribución",
+      "coverAlt": "Imagen de portada de {title}",
       "links": "Enlaces",
       "publicLinks": "Públicos",
       "privateLinks": "Privados (acceso con cuenta)",
       "stack": "Stack",
-      "status": "Estado",
-      "category": "Categoría",
-      "timeline": "Periodo",
       "subApps": "Aplicaciones del monorepo",
-      "prev": "Anterior",
-      "next": "Siguiente",
       "noLinks": {
         "internal": "Aplicaciones de intranet; sin acceso público."
       },
       "gallery": "Galería"
-    }
+    },
+    "filterLabel": "Filtrar proyectos por tipo",
+    "resultCount": "{count, plural, one {# proyecto} other {# proyectos}}"
   },
   "experience": {
     "title": "Experiencia",
@@ -133,20 +135,27 @@
       "part-time": "Medio tiempo",
       "freelance": "Freelance",
       "contract": "Contrato",
-      "internship": "Prácticas"
-    }
+      "internship": "Prácticas profesionales"
+    },
+    "roles": "Puestos"
   },
   "stack": {
     "title": "Stack",
-    "subtitle": "Las herramientas, frameworks y plataformas con las que trabajo, del frontend a la nube.",
+    "subtitle": "Lenguajes, frameworks y plataformas con los que trabajo, del frontend a la nube y la IA.",
     "groups": {
       "frontend": "Frontend",
       "backend": "Backend",
       "database": "Bases de datos",
-      "devops": "DevOps y cloud",
+      "ai": "IA y agentes",
+      "testing": "Pruebas y E2E",
+      "devops": "DevOps y nube",
       "mobileGames": "Móvil y videojuegos",
       "tooling": "Herramientas"
-    }
+    },
+    "hint": "Elige una tecnología para ver dónde la he usado.",
+    "usedIn": "Usada en",
+    "officialSite": "Sitio oficial",
+    "noProjects": "La usé en el trabajo o estudiando, fuera de los proyectos que muestro aquí."
   },
   "now": {
     "title": "Ahora",
@@ -159,7 +168,7 @@
   },
   "certifications": {
     "title": "Certificaciones",
-    "subtitle": "Títulos obtenidos y certificaciones en curso.",
+    "subtitle": "Títulos, diplomados y cursos recientes.",
     "viewDocument": "Ver documento",
     "current": "Actual",
     "type": {
@@ -184,12 +193,13 @@
     },
     "verify": "Verificar",
     "target": "Meta: {date}",
-    "targetTbd": "Meta por definir"
+    "targetTbd": "Meta por definir",
+    "featured": "Destacado"
   },
   "fileViewer": {
     "filePreview": "Archivo",
     "downloadShort": "Descargar",
-    "openInTab": "Abrir en pestaña",
+    "openInTab": "Abrir en otra pestaña",
     "close": "Cerrar",
     "previous": "Anterior",
     "next": "Siguiente",
@@ -202,28 +212,29 @@
   },
   "contact": {
     "title": "Contacto",
-    "subtitle": "¿Tienes un proyecto en mente? Hablemos.",
+    "subtitle": "¿Tienes un proyecto o una vacante? Hablemos.",
     "form": {
       "name": "Nombre",
       "email": "Correo electrónico",
       "subject": "Asunto",
       "message": "Mensaje",
       "submit": "Enviar mensaje",
-      "sending": "Enviando...",
+      "sending": "Enviando…",
       "success": "Mensaje enviado. Te responderé pronto.",
       "error": "Hubo un error. Intenta de nuevo.",
       "subjects": {
         "project": "Proyecto",
         "consulting": "Consultoría",
         "collaboration": "Colaboración",
-        "other": "Otro"
+        "other": "Otro",
+        "job": "Oferta de empleo"
       },
       "errors": {
         "validation": "Revisa los campos del formulario.",
         "rateLimit": "Demasiados intentos. Espera unos minutos.",
         "recaptcha": "No pudimos verificar que seas humano.",
         "email": "No se pudo enviar el mensaje. Intenta de nuevo.",
-        "unavailable": "El formulario no está disponible ahora. Usa WhatsApp o email."
+        "unavailable": "El formulario no está disponible por ahora. Escríbeme por correo."
       },
       "placeholders": {
         "name": "Tu nombre",
@@ -231,16 +242,9 @@
         "message": "Cuéntame sobre tu proyecto…"
       }
     },
-    "whatsapp": {
-      "label": "¿Prefieres WhatsApp?",
-      "cta": "Enviar mensaje",
-      "tooltip": "¿Hablamos?",
-      "prefill": "Hola Ricardo, vi tu portafolio y me gustaría hablar sobre…"
-    },
     "directEmail": "O escríbeme directo a",
     "composer": {
-      "note": "Escribe tu mensaje y lo abrimos por WhatsApp o correo con el texto ya listo —sin enviar nada a un servidor.",
-      "whatsappBtn": "Enviar por WhatsApp",
+      "note": "Escribe tu mensaje y se abrirá en tu correo con el texto listo. No se envía nada a ningún servidor.",
       "emailBtn": "Enviar por correo"
     }
   },
@@ -251,7 +255,6 @@
     "internal": "Interno"
   },
   "footer": {
-    "rights": "Todos los derechos reservados.",
     "builtWith": "Desarrollo de software a medida para empresas."
   },
   "theme": {
@@ -280,6 +283,39 @@
   },
   "og": {
     "portfolio": "Portafolio",
-    "caseStudy": "Caso de estudio"
+    "caseStudy": "Caso de estudio",
+    "roles": "Puestos",
+    "channels": "Escríbeme",
+    "technologyCount": "{count} tecnologías"
+  },
+  "seo": {
+    "projects": {
+      "title": "Proyectos: SaaS, ERP, apps y open source",
+      "description": "{projects} casos de estudio de software real: facturación electrónica CFDI, ERP, e-commerce, apps móviles y librerías open source, con mi aportación en cada uno."
+    },
+    "experience": {
+      "title": "Experiencia como desarrollador full-stack",
+      "description": "Mi trabajo como desarrollador full-stack en {companies}: responsabilidades, resultados y formación."
+    },
+    "stack": {
+      "title": "Stack: TypeScript, React, Next.js y Node.js",
+      "description": "{technologies} tecnologías con las que trabajo, de React y Next.js a Node.js, PostgreSQL, la nube y los agentes de IA, y en qué proyectos he usado cada una."
+    },
+    "certifications": {
+      "title": "Certificaciones y títulos en software",
+      "description": "Títulos en desarrollo de software y certificados de programación full-stack, JavaScript y desarrollo con IA, con cada documento a la vista."
+    },
+    "now": {
+      "title": "Ahora: en qué estoy trabajando",
+      "description": "Los {count} proyectos en los que trabajo actualmente, entre ellos {names}."
+    },
+    "contact": {
+      "title": "Contacto: desarrollador full-stack remoto",
+      "description": "Escríbeme por correo, LinkedIn o GitHub sobre una vacante remota o un proyecto. Vivo en Chihuahua, México, y trabajo en horario de Estados Unidos."
+    },
+    "caseStudy": {
+      "title": "{title}, caso de estudio",
+      "builtWith": "{tagline} Hecho con {technologies}."
+    }
   }
 }

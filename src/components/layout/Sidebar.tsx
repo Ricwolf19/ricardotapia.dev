@@ -10,7 +10,7 @@ export const Sidebar = () => {
   const t = useTranslations("nav");
 
   return (
-    <aside className="border-border bg-background fixed inset-y-0 left-0 z-40 hidden w-56 flex-col overflow-y-auto border-r px-7 py-8 lg:flex">
+    <aside className="border-border bg-background fixed inset-y-0 left-0 z-40 hidden w-(--sidebar-width) flex-col overflow-y-auto border-r px-6 py-8 lg:flex">
       <Link
         href="/"
         className="link-underline w-fit font-mono text-sm font-medium tracking-tight hover:opacity-70"

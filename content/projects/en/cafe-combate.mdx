@@ -1,56 +1,42 @@
----
-title: "Café Combate"
-slug: "cafe-combate"
-tagline: "A monorepo running an entire multi-branch coffee business: 13 apps, offline-first, with a complete requisition flow."
-status: "production"
-visibility: "hybrid"
-category: "erp"
-startDate: "2024-01"
-launchDate: "2024-06"
-thumbnail: "/images/projects/cafe-combate-thumb.jpg"
-tags: ["erp", "cfdi", "react", "offline-first", "multi-tenant"]
----
-
 ## Context
 
 Café Combate is a multi-branch coffee and retail business whose entire
-operation — warehouse, purchasing, sales, production, invoicing and
-administration — lived in separate systems. The monorepo brings every
+operation (warehouse, purchasing, sales, production, invoicing and
+administration) lived in separate systems. The monorepo brings every
 application, domain module and shared library into a single TypeScript ecosystem
-that now runs the business in real production.
+that now runs the business in production.
 
 ## Architecture
 
 36 workspaces on Yarn 4 + Turborepo, in three groups:
 
-- `apps/*` — 13 deployable applications: `auth` (OTP login → JWT),
-  `management`, `invoicing`, `production`, `public`, `purchasing`, `sales`,
-  `warehouse`, `executive`, `stores`, `payments` and an Express 5 `api`.
-- `domain_modules/*` — 12 business modules by domain (requisitions, customers,
-  invoices, per-area dashboards).
-- `shared/*` — 11 shared packages: the UI library, utilities, SAT catalogs,
+- `apps/*` holds 13 deployable applications: `auth` (OTP login that issues a
+  JWT), `management`, `invoicing`, `production`, `public`, `purchasing`,
+  `sales`, `warehouse`, `executive`, `stores`, `payments` and an Express 5 `api`.
+- `domain_modules/*` holds 12 business modules by domain (requisitions,
+  customers, invoices and per-area dashboards).
+- `shared/*` holds 11 shared packages: the UI library, utilities, SAT catalogs,
   types and mocks.
 
 Offline-first with Dexie 4 over IndexedDB and optional sync through Dexie Cloud;
-multi-tenant via `realmId`. File uploads go through `@pibytelabs/uploaderkit` to
-Google Cloud Storage. Each app deploys independently to a multi-dyno Heroku
+multi-tenant via `realmId`. Files are uploaded to Google Cloud Storage with
+`@pibytelabs/uploaderkit`. Each app deploys independently to a multi-dyno Heroku
 setup, with CI on GitHub Actions.
 
 ## Stack
 
-- React 18 + React Router 7 + Vite 5 + Tailwind, strict TypeScript.
+- React 18 + React Router 7 + Vite 5 + Tailwind, with strict TypeScript.
 - Zustand for client state; React Hook Form + Zod for forms.
 - Backend: Express 5 + Drizzle ORM + PostgreSQL, with Redis for caching.
 - CFDI tax stamping through Facturapi and PDF generation with pdf-lib.
 
 ## Technical challenges
 
-- The full requisition flow — requisition → quote → approval → purchase orders →
-  goods receipt → payments — crossing several apps under one shared contract.
-- SAT-compliant electronic invoicing (CFDI), handling VAT, excise tax and income
-  tax withholding, plus pre-invoicing.
-- Multi-tenant offline-first sync that does not produce conflicts between
-  branches.
+- The full requisition flow (requisition, quote, approval, purchase orders,
+  goods receipt and payments), crossing several apps under one shared contract.
+- SAT-compliant electronic invoicing (CFDI), handling VAT, excise tax (IEPS) and
+  income tax (ISR), plus pre-invoicing.
+- Multi-tenant offline-first sync without conflicts between branches.
 - Sharing types and a single design system across 36 workspaces without
   duplicating logic.
 

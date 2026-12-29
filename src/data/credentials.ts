@@ -1,16 +1,40 @@
 import type { Credential } from "@/types";
+import { same } from "@/lib/localize";
 
 /**
- * Degrees, certificates and certifications shown on /certifications. Spanish
- * is the source of truth; English titles live in localize.ts. Files live in
- * public/credentials/. Adding a credential is one entry here: give it
+ * Degrees, certificates and certifications shown on /certifications. Files
+ * live in public/credentials/. Adding a credential is one entry here: give it
  * `status: "planned"` or `"in-progress"` first, then flip to `"earned"` and
  * attach `files` once it exists.
  */
 export const credentials: Credential[] = [
   {
+    id: "ai-coding",
+    preview: "/credentials/previews/ai-coding.jpg",
+    title: same("AI Coding Crash Course"),
+    issuer: "AI Hero · Matt Pocock",
+    docType: "certificate",
+    status: "earned",
+    issuedDate: "2026-12",
+    featured: true,
+    // The issuer's own copy of the certificate; AI Hero has no separate lookup page.
+    verifyUrl:
+      "https://res.cloudinary.com/total-typescript/image/upload/v1797980737/certificate/2f67aa9f-504b-42a7-95b3-4e96fc0f423a/ai-coding-crash-course.png",
+    files: [
+      {
+        url: "/credentials/ai-coding-crash-course.jpeg",
+        fileName: "ai-coding-crash-course.jpeg",
+        mimeType: "image/jpeg",
+      },
+    ],
+  },
+  {
     id: "ingenieria",
-    title: "Ingeniería en Desarrollo y Gestión de Software",
+    preview: "/credentials/previews/ingenieria.jpg",
+    title: {
+      es: "Ingeniería en Desarrollo y Gestión de Software",
+      en: "B.Eng. in Software Development and Management",
+    },
     issuer: "Universidad Tecnológica de Chihuahua",
     docType: "degree",
     status: "earned",
@@ -27,7 +51,11 @@ export const credentials: Credential[] = [
   },
   {
     id: "tsu",
-    title: "TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma",
+    preview: "/credentials/previews/tsu.jpg",
+    title: {
+      es: "TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma",
+      en: "Associate Degree (TSU) in IT, Multiplatform Software Development",
+    },
     issuer: "Universidad Tecnológica de Chihuahua",
     docType: "degree",
     status: "earned",
@@ -44,7 +72,11 @@ export const credentials: Credential[] = [
   },
   {
     id: "fullstack",
-    title: "Diplomado en Programación Full Stack (126 h)",
+    preview: "/credentials/previews/fullstack.jpg",
+    title: {
+      es: "Diplomado en Programación Full Stack (126 h)",
+      en: "Full-Stack Programming Diploma (126 h)",
+    },
     issuer: "CENALTEC Chihuahua · Chihuahua IT Cluster",
     docType: "certificate",
     status: "earned",
@@ -63,12 +95,20 @@ export const credentials: Credential[] = [
     ],
   },
   {
-    id: "aws-saa",
-    title: "AWS Certified Solutions Architect – Associate (SAA-C03)",
-    issuer: "Amazon Web Services",
-    docType: "certification",
-    status: "planned",
-    // targetDate omitted on purpose: the card renders "target TBD".
+    id: "js-hard-parts",
+    preview: "/credentials/previews/js-hard-parts.jpg",
+    title: same("JavaScript: The Hard Parts, v3"),
+    issuer: "Master.dev · Will Sentance",
+    docType: "certificate",
+    status: "earned",
+    issuedDate: "2026-12",
+    files: [
+      {
+        url: "/credentials/javascript-hard-parts-v3.pdf",
+        fileName: "javascript-hard-parts-v3.pdf",
+        mimeType: "application/pdf",
+      },
+    ],
   },
 ];
 

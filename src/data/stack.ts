@@ -4,7 +4,7 @@ import { techList } from "./technologies";
 /**
  * Curated, ordered groups for /stack. Group labels come from messages
  * (`stack.groups.<id>`); order inside a group is display order. The catalog in
- * technologies.ts holds everything ever used — this is the subset worth showing.
+ * technologies.ts holds everything ever used; this is the subset worth showing.
  */
 export const stackGroups: StackGroup[] = [
   {
@@ -14,9 +14,11 @@ export const stackGroups: StackGroup[] = [
       "react",
       "next",
       "tailwind",
+      "radix",
       "vite",
       "reactRouter",
       "tanstackQuery",
+      "zustand",
       "reactHookForm",
       "angular",
     ),
@@ -46,6 +48,7 @@ export const stackGroups: StackGroup[] = [
     technologies: techList(
       "postgres",
       "drizzle",
+      "prisma",
       "neon",
       "mongodb",
       "mysql",
@@ -56,6 +59,14 @@ export const stackGroups: StackGroup[] = [
       "dexie",
       "firebase",
     ),
+  },
+  {
+    id: "ai",
+    technologies: techList("claudeCode", "agentSkills", "llmApis", "toolCalling"),
+  },
+  {
+    id: "testing",
+    technologies: techList("vitest", "testingLibrary", "playwright"),
   },
   {
     id: "devops",
@@ -78,8 +89,6 @@ export const stackGroups: StackGroup[] = [
   {
     id: "tooling",
     technologies: techList(
-      "vitest",
-      "playwright",
       "turborepo",
       "posthog",
       "powershell",
@@ -95,13 +104,13 @@ export const stackHighlights = techList(
   "typescript",
   "react",
   "next",
-  "reactNative",
-  "expo",
   "node",
   "express",
   "postgres",
   "mongodb",
-  "firebase",
+  "reactNative",
+  "expo",
   "tailwind",
-  "unity",
+  "playwright",
+  "claudeCode",
 );

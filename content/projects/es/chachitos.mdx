@@ -1,32 +1,20 @@
----
-title: "Chachitos"
-slug: "chachitos"
-tagline: "Sitio web institucional de Chachitos, con localizador de tiendas en Google Maps."
-status: "production"
-visibility: "public"
-category: "marketing"
-startDate: "2024-05"
-thumbnail: "/images/projects/chachitos-thumb.jpg"
-tags: ["marketing", "nextjs", "google-maps", "tailwind"]
----
-
 ## Contexto
 
-Chachitos es una empresa mexicana con más de 70 años produciendo cereales de trigo inflado. El proyecto es su sitio web oficial: una presencia moderna, rápida y responsive.
+Chachitos es una empresa mexicana con más de 70 años produciendo cereales de trigo inflado. El proyecto es su sitio web oficial: moderno, rápido y adaptable a cualquier pantalla.
 
 ## Arquitectura
 
 Sitio Next.js con App Router organizado en rutas claras (Home, Nosotros, Sabores, Menú, Encuéntranos):
 
-- `components/` — componentes reutilizables, incluida la integración de Google Maps y el localizador de tiendas.
-- `const/` — constantes institucionales (valores, direcciones, redes sociales).
-- `mocks/` — datos de ejemplo (productos y sabores).
-- `utils/` — utilidades como el cálculo de distancia con la fórmula de Haversine.
+- `components/`: componentes reutilizables, incluida la integración con Google Maps y el localizador de tiendas.
+- `const/`: constantes institucionales (valores, direcciones, redes sociales).
+- `mocks/`: datos de ejemplo (productos y sabores).
+- `utils/`: utilidades como el cálculo de distancia con la fórmula de Haversine.
 
 ## Stack
 
 - Next.js 15 + React 19 + Tailwind CSS + TypeScript.
-- Google Maps API para el localizador de tiendas (con marker clustering).
+- Google Maps API para el localizador de tiendas (con agrupación de marcadores).
 - reCAPTCHA y Resend para los formularios de contacto.
 - scrollreveal para animaciones de entrada.
 

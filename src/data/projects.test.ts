@@ -4,18 +4,17 @@ import path from "node:path";
 import {
   isPublicLink,
   isPublicApp,
-  splitLinks,
-  splitApps,
   getLiveUrl,
   getPublicUrl,
   workProjects,
   projects,
 } from "@/data/projects";
+import { same } from "@/lib/localize";
 import type { Project, ProjectLink, SubApp } from "@/types";
 
 /** Builder so each case states only the field under test. */
 const makeLink = (overrides: Partial<ProjectLink> = {}): ProjectLink => ({
-  label: "Live",
+  label: same("Live"),
   url: "https://example.com",
   type: "live",
   ...overrides,
@@ -25,9 +24,8 @@ const makeProject = (overrides: Partial<Project> = {}): Project =>
   ({
     id: "p1",
     slug: "demo",
-    title: "Demo",
-    tagline: "",
-    description: "",
+    title: same("Demo"),
+    tagline: same(""),
     status: "production",
     visibility: "public",
     category: "saas",
@@ -77,20 +75,6 @@ describe("isPublicApp", () => {
   });
 });
 
-describe("splitLinks / splitApps", () => {
-  it("partitions without losing or duplicating an entry", () => {
-    const links = [makeLink({ type: "live" }), makeLink({ type: "admin", url: "https://a.test" })];
-    const { publicLinks, privateLinks } = splitLinks(links);
-    expect(publicLinks).toHaveLength(1);
-    expect(privateLinks).toHaveLength(1);
-    expect(publicLinks.length + privateLinks.length).toBe(links.length);
-  });
-
-  it("handles an empty list", () => {
-    expect(splitApps([])).toEqual({ publicApps: [], privateApps: [] });
-  });
-});
-
 describe("getLiveUrl", () => {
   it("returns nothing for login-gated apps, whatever links they carry", () => {
     const p = makeProject({ loginRequired: true, links: [makeLink({ type: "live" })] });
@@ -125,6 +109,13 @@ describe("getPublicUrl", () => {
   });
 });
 
+describe("projects", () => {
+  it("keeps ids unique, because lists key on them", () => {
+    const ids = projects.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
 describe("workProjects", () => {
   it("excludes internal projects", () => {
     expect(workProjects.some((p) => p.status === "internal")).toBe(false);
@@ -155,6 +146,12 @@ describe("catalog entries", () => {
     // Flipping `thumbnailReady` without the file renders a broken image.
     for (const p of projects.filter((x) => x.thumbnailReady)) {
       expect(existsSync(path.join(process.cwd(), "public", p.thumbnail))).toBe(true);
+    }
+  });
+
+  it("keeps every cover at the path the convention names", () => {
+    for (const p of projects) {
+      expect(p.thumbnail).toMatch(new RegExp(`^/images/projects/${p.slug}/cover\\.(jpg|png)$`));
     }
   });
 
@@ -203,7 +200,9 @@ describe("project link hygiene", () => {
   it("pins no version number in a link label", () => {
     // A hardcoded version rots silently; one sat at v4.7.0 while npm was on 5.
     for (const link of allLinks) {
-      expect(link.label).not.toMatch(/\bv?\d+\.\d+\.\d+\b/);
+      for (const label of Object.values(link.label)) {
+        expect(label).not.toMatch(/\bv?\d+\.\d+\.\d+\b/);
+      }
     }
   });
 

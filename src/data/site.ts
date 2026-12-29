@@ -4,14 +4,13 @@ const githubUsername = process.env.GITHUB_USERNAME ?? "Ricwolf19";
 
 export const siteConfig: SiteConfig = {
   name: "Ricardo Tapia",
-  title: "Ricardo Tapia — Desarrollador de Software Multiplataforma",
+  title: "Ricardo Tapia | Ingeniero de Software Full-Stack",
   description:
-    "Diseño y construyo sistemas de software completos — ERP, SaaS, e-commerce y plataformas institucionales — de la arquitectura al deploy.",
+    "Ingeniero de software full-stack. Diseño y construyo ERP, plataformas SaaS, e-commerce, apps móviles e IA aplicada, de la arquitectura al despliegue.",
   // Canonical domain: the apex, which is Vercel's primary domain here (www 308s to it).
   // Pointing canonicals/hreflang at www would aim every signal at a redirect.
   // Override per-environment with NEXT_PUBLIC_SITE_URL.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ricardotapia.dev",
-  ogImage: "/opengraph-image",
   // One file feeds the favicon routes, the avatars and the Person JSON-LD image.
   avatar: "/me.jpg",
   location: {
@@ -21,14 +20,14 @@ export const siteConfig: SiteConfig = {
     timeZone: "America/Chihuahua",
   },
   email: process.env.CONTACT_EMAIL ?? "rhtc19@gmail.com",
-  whatsappNumber: process.env.WHATSAPP_NUMBER ?? "526143965716",
   locale: "es",
-  keywords: [
-    "Ricardo Tapia",
-    "Full-stack Developer",
-    "Desarrollador full-stack",
-    "Desarrollador de software",
+  expertise: [
     "Web Development",
+    "ERP",
+    "CFDI",
+    "Applied AI",
+    "Claude Code",
+    "Playwright",
     "Mobile Apps",
     "React Native",
     "Expo",
@@ -41,8 +40,6 @@ export const siteConfig: SiteConfig = {
     "React",
     "TypeScript",
     "Open Source",
-    "Chihuahua",
-    "México",
   ],
   socials: {
     github: `https://github.com/${githubUsername}`,
@@ -53,3 +50,6 @@ export const siteConfig: SiteConfig = {
 };
 
 export const githubUser = githubUsername;
+
+/** Day the site's content last changed: the sitemap's <lastmod>. Bump it with the content. */
+export const CONTENT_UPDATED_ON = "2026-12-29";

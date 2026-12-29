@@ -1,26 +1,14 @@
----
-title: "listkit"
-slug: "listkit"
-tagline: "Librería React para vistas de lista estandarizadas: 10 subpath exports tree-shakeables, filtros avanzados validados con Zod y exportación CSV byte-idéntica."
-status: "production"
-visibility: "public"
-category: "oss"
-startDate: "2025-02"
-thumbnail: "/images/projects/listkit-thumb.jpg"
-tags: ["oss", "react", "library", "typescript"]
----
-
 ## Contexto
 
-listkit nació para eliminar la repetición de construir, una y otra vez, las mismas vistas de lista CRUD: toolbar, tabla, tarjetas, búsqueda, filtros y paginación. Una sola configuración describe toda la vista.
+listkit nació para dejar de construir una y otra vez las mismas vistas de lista CRUD: barra de herramientas, tabla, tarjetas, búsqueda, filtros y paginación. Una sola configuración describe toda la vista.
 
 ## Arquitectura
 
-Monorepo pnpm con el paquete publicable en `packages/listkit` y un playground Vite para desarrollo. El código se organiza en `adapters/` (memory, fetch, serverAction, dexie), `components/`, `hooks/` (incluidos los router adapters), `theme/` y `types/`. Se compila con tsup a ESM + CJS + `.d.ts` y se distribuye en 10 subpath exports tree-shakeables (`/next`, `/react-router`, `/adapters`, `/server`, entre otros), de modo que cada consumidor importa solo lo que usa.
+Monorepo pnpm con el paquete publicable en `packages/listkit` y un playground en Vite para desarrollo. El código se organiza en `adapters/` (memory, fetch, serverAction, dexie), `components/`, `hooks/` (incluidos los adaptadores de router), `theme/` y `types/`. Se compila con tsup a ESM + CJS + `.d.ts` y se distribuye en 10 subpath exports compatibles con tree-shaking (`/next`, `/react-router`, `/adapters`, `/server`, entre otros), de modo que cada consumidor importa solo lo que usa.
 
 ## Stack y API
 
-`defineListConfig()` describe columnas, tarjetas, filtros, acciones y theme. `ListView` recibe la config más `data` (en memoria) o un `adapter` (asíncrono):
+`defineListConfig()` describe columnas, tarjetas, filtros, acciones y tema. `ListView` recibe la configuración y, además, `data` (en memoria) o un `adapter` (asíncrono):
 
 ```tsx
 import { ListView, serverActionAdapter } from "listkit";
@@ -35,20 +23,20 @@ const adapter = serverActionAdapter<Product>(async (query) => {
 
 Características clave:
 
-- Responsive por defecto (alterna tabla/tarjetas según viewport).
-- Filtros avanzados (`text`, `select`, `multi-select`, `date-range`, `number-range`, `boolean`) validados con Zod y sincronizados a la URL.
-- Exportación CSV con paridad byte-idéntica verificada en CI contra MongoDB y PostgreSQL reales.
-- i18n EN/ES integrado.
+- Responsive por defecto (alterna entre tabla y tarjetas según el tamaño de pantalla).
+- Filtros avanzados (`text`, `select`, `multi-select`, `date-range`, `number-range`, `boolean`) validados con Zod y sincronizados con la URL.
+- Exportación CSV idéntica byte a byte, verificada en CI contra MongoDB y PostgreSQL reales.
+- Internacionalización en español e inglés integrada.
 - Ordenamiento de columnas, caché integrada (stale-while-revalidate) o inyección de TanStack Query.
-- SSR con `initialData` + `buildListQuery` (entry `listkit/server`).
-- Router adapters para Next.js, React Router o el navegador.
+- SSR con `initialData` + `buildListQuery` (punto de entrada `listkit/server`).
+- Adaptadores de router para Next.js, React Router o el navegador.
 
 ## Retos técnicos
 
-- Mantener compatibilidad con React Server Components: un entry `/server` sin contexto cliente para no romper el render de Server Components.
-- Evitar mismatches de hidratación recomputando la query exacta en servidor con `buildListQuery`.
+- Mantener la compatibilidad con React Server Components: un punto de entrada `/server` sin contexto de cliente para no romper el renderizado de Server Components.
+- Evitar errores de hidratación recalculando en el servidor la consulta exacta con `buildListQuery`.
 - Empaquetado dual ESM/CJS con presupuestos de tamaño (size-limit) y validación de publicación (publint).
 
 ## Resultado
 
-Una librería tipada y reutilizable (MIT) que ya alimenta listas administrativas en proyectos reales como Agates From Mexico e Increscendo. Documentación y playground en [thekits.dev](https://thekits.dev/es/listkit). Publicada en [npm](https://www.npmjs.com/package/listkit) con releases automatizados vía release-please en CI. Código en [GitHub](https://github.com/Ricwolf19/listkit).
+Una librería tipada y reutilizable (MIT) que ya alimenta las listas administrativas de proyectos reales como Agates From Mexico e Increscendo. Documentación y playground en [thekits.dev](https://thekits.dev/es/listkit). Publicada en [npm](https://www.npmjs.com/package/listkit), con versiones automatizadas mediante release-please en CI. Código en [GitHub](https://github.com/Ricwolf19/listkit).

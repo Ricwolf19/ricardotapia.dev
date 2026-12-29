@@ -1,39 +1,28 @@
----
-title: "Facturalandia"
-slug: "facturalandia"
-tagline: "CFDI 4.0 electronic invoicing SaaS, genuinely multi-tenant per organization, with in-house auth and real-time sync."
-status: "production"
-visibility: "private"
-category: "saas"
-startDate: "2025-03"
-thumbnail: "/images/projects/facturalandia-thumb.jpg"
-tags: ["saas", "facturacion", "cfdi", "multi-tenant", "mongodb"]
----
-
 ## Context
 
 Facturalandia is an electronic invoicing platform for Mexico, compliant with
-CFDI 4.0. It is the only product in the ecosystem that is genuinely
-multi-tenant: each organization runs on its own Facturapi key encrypted with
-AES-256-GCM, its own self-registered signed webhook and its own storage buckets.
+CFDI 4.0. It is the only product in the ecosystem that fully isolates each
+organization (multi-tenant): each one runs on its own Facturapi key encrypted
+with AES-256-GCM, its own self-registering signed webhook and its own storage
+buckets.
 
 ## Architecture
 
 A TypeScript monorepo (Turborepo) with five applications over a shared layer:
 
-- `apps/` — `api` (Express 5 + Mongoose), `auth` (login + 2FA), `invoicing`
+- `apps/`: `api` (Express 5 + Mongoose), `auth` (login and 2FA), `invoicing`
   (the main app), `materialization` (read-only) and `purchases`.
-- `domains/` — business logic organized as vertical slices.
-- `shared/` — 10 packages: the API client, design system, SAT catalogs, Zod
+- `domains/`: business logic organized as vertical slices.
+- `shared/`: 10 packages with the API client, design system, SAT catalogs, Zod
   types and utilities.
 
-Authentication is entirely in-house with argon2id — no third-party identity
+Authentication is entirely in-house with argon2id, with no third-party identity
 service. Real-time sync runs on signed Facturapi webhooks plus SSE to the
-clients; there is no Firebase anywhere.
+clients; there is no Firebase.
 
 ## Stack
 
-- Runtime: Node 22. Backend: Express 5 + Mongoose (MongoDB).
+- Backend: Node 22, Express 5 + Mongoose (MongoDB).
 - Frontend: React 19 + Vite 6 + TanStack Query + React Hook Form + Zod, in a Turborepo monorepo.
 - Invoicing: Facturapi (CFDI 4.0). Payments: Stripe.
 - Storage: Google Cloud Storage (PDFs and supporting documents).
@@ -41,19 +30,20 @@ clients; there is no Firebase anywhere.
 
 ## Technical challenges
 
-- CFDI 4.0 income (I), credit-note (E) and payment (P) invoices, cancellation with SAT reason codes, PDF/XML download, FIEL certificates and bulk capture by pasting rows from Excel.
+- CFDI 4.0 income (I), credit-note (E) and payment (P) invoices, cancellation with SAT reason codes, PDF and XML download, FIEL certificates and bulk entry by pasting rows from Excel.
 - The complete SAT cancellation cycle, with real-time notifications over signed
-  webhooks + SSE.
+  webhooks and SSE.
 - Mongo transactions on a replica set, and an idempotent backfill of historical
   invoices.
-- Cross-cutting Spotlight search and background jobs whose logs stream over SSE.
-- Real isolation between organizations: per-tenant encrypted keys, webhooks and
-  buckets.
+- Spotlight-style search across the platform and background jobs whose logs
+  stream over SSE.
+- Real isolation between organizations: encrypted keys, webhooks and buckets of
+  their own for each one.
 
 ## Outcome
 
 Time per invoice fell from 13 to 4.5 minutes and fiscal errors from 12 to 3 per month, with more than 85% of operations now running on the platform.
 
-A multi-tenant invoicing SaaS in production, where one shared layer — HTTP
-client, design system, SAT catalogs and Zod types — feeds authentication,
-invoicing, purchasing and materialization alike.
+A multi-tenant invoicing SaaS in production, where one shared layer (HTTP
+client, design system, SAT catalogs and Zod types) feeds authentication,
+invoicing, purchasing and materialization.

@@ -1,22 +1,10 @@
----
-title: "uploaderkit"
-slug: "uploaderkit"
-tagline: "Capa de subida de archivos full-stack para React y Node con contrato compartido cliente/servidor, hook headless y providers GCS/S3."
-status: "production"
-visibility: "public"
-category: "oss"
-startDate: "2026-08"
-thumbnail: "/images/projects/uploaderkit-thumb.jpg"
-tags: ["oss", "react", "library", "typescript", "npm"]
----
-
 ## Contexto
 
-uploaderkit nació de repetir la misma lógica de subida de archivos en cada proyecto: validación de tipo y tamaño, compresión de imágenes, reintentos, progreso y la firma de URLs contra el backend. La librería empaqueta todo ese flujo detrás de un contrato compartido entre cliente y servidor.
+uploaderkit nació de repetir la misma lógica de subida de archivos en cada proyecto: validación de tipo y tamaño, compresión de imágenes, reintentos, progreso y firma de URLs contra el backend. La librería reúne todo ese flujo detrás de un contrato compartido entre cliente y servidor.
 
 ## Arquitectura
 
-Monorepo pnpm con el paquete publicable y un playground para desarrollo. El núcleo es un contrato declarativo de scopes (qué se puede subir, a dónde y con qué restricciones) que se define una vez y se comparte entre el hook de React y los adaptadores de servidor. El código se organiza en `client/` (hook headless), `server/` (adaptadores Express y Next.js), `providers/` (GCS, S3) y `crypto/` (cifrado AES-256-GCM). Se compila a ESM + CJS + `.d.ts` con subpath exports tree-shakeables.
+Monorepo pnpm con el paquete publicable y un playground para desarrollo. El núcleo es un contrato declarativo de scopes (qué se puede subir, a dónde y con qué restricciones) que se define una vez y se comparte entre el hook de React y los adaptadores de servidor. El código se organiza en `client/` (hook headless), `server/` (adaptadores para Express y Next.js), `providers/` (GCS, S3) y `crypto/` (cifrado AES-256-GCM). Se compila a ESM + CJS + `.d.ts` con subpath exports compatibles con tree-shaking.
 
 ## Stack y API
 
@@ -32,19 +20,19 @@ await upload(file); // valida, comprime, sube con retry y reporta progreso
 
 Características clave:
 
-- Contrato compartido cliente/servidor con scopes declarativos.
-- Hook headless con validación por magic numbers (no solo por extensión/MIME declarado).
-- Compresión de imágenes en cliente antes de subir.
-- Retry con backoff y abort en cualquier momento.
-- Providers para Google Cloud Storage y AWS S3.
+- Contrato compartido entre cliente y servidor con scopes declarativos.
+- Hook headless con validación por magic numbers (no solo por la extensión o el MIME declarado).
+- Compresión de imágenes en el cliente antes de subir.
+- Reintentos con backoff y cancelación en cualquier momento.
+- Proveedores para Google Cloud Storage y AWS S3.
 - Cifrado AES-256-GCM para archivos sensibles.
-- Adaptadores para Express y Next.js, e i18n EN/ES.
+- Adaptadores para Express y Next.js, e i18n en español e inglés.
 
 ## Retos técnicos
 
 - Validar el contenido real del archivo en el navegador leyendo sus magic numbers, sin depender del MIME que reporta el sistema operativo.
-- Mantener el hook completamente headless para que cualquier UI (propia o de terceros) pueda montarse encima sin pelear con estilos.
-- Cifrar archivos en cliente con AES-256-GCM sin bloquear el hilo principal en archivos grandes.
+- Mantener el hook completamente headless para que cualquier interfaz (propia o de terceros) pueda montarse encima sin pelear con estilos.
+- Cifrar archivos en el cliente con AES-256-GCM sin bloquear el hilo principal en archivos grandes.
 
 ## Resultado
 

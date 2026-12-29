@@ -1,47 +1,35 @@
----
-title: "Facturalandia"
-slug: "facturalandia"
-tagline: "Plataforma SaaS de facturación electrónica CFDI 4.0, genuinamente multi-tenant por organizaciones, con auth in-house y sync en tiempo real."
-status: "production"
-visibility: "private"
-category: "saas"
-startDate: "2025-03"
-thumbnail: "/images/projects/facturalandia-thumb.jpg"
-tags: ["saas", "facturacion", "cfdi", "multi-tenant", "mongodb"]
----
-
 ## Contexto
 
-Facturalandia es una plataforma de facturación electrónica para México conforme a CFDI 4.0. Es el único producto del ecosistema genuinamente multi-tenant: cada organización opera con su propia llave de Facturapi cifrada con AES-256-GCM, su webhook firmado auto-registrado y sus propios buckets de almacenamiento.
+Facturalandia es una plataforma de facturación electrónica para México conforme a CFDI 4.0. Es el único producto del ecosistema que aísla por completo a cada organización (multi-tenant): cada una opera con su propia llave de Facturapi cifrada con AES-256-GCM, su propio webhook firmado, que se registra automáticamente, y sus propios buckets de almacenamiento.
 
 ## Arquitectura
 
 Monorepo TypeScript (Turborepo) con 5 aplicaciones y una capa compartida:
 
-- `apps/` — `api` (Express 5 + Mongoose), `auth` (login + 2FA), `invoicing` (app principal), `materialization` (read-only) y `purchases`.
-- `domains/` — lógica de negocio organizada como vertical slices.
-- `shared/` — 10 paquetes: cliente API, design system, catálogos SAT, tipos Zod y utilidades.
+- `apps/`: `api` (Express 5 + Mongoose), `auth` (inicio de sesión y 2FA), `invoicing` (app principal), `materialization` (solo lectura) y `purchases`.
+- `domains/`: lógica de negocio organizada en vertical slices.
+- `shared/`: 10 paquetes con el cliente de la API, el sistema de diseño, los catálogos SAT, tipos Zod y utilidades.
 
-La autenticación es 100% in-house con argon2id (sin servicios de terceros). La sincronización en tiempo real ocurre por webhooks firmados de Facturapi más SSE hacia los clientes — no hay Firebase.
+La autenticación es 100% propia, con argon2id y sin servicios de terceros. La sincronización en tiempo real funciona con webhooks firmados de Facturapi y SSE hacia los clientes; no hay Firebase.
 
 ## Stack
 
-- Runtime: Node 22. Backend: Express 5 + Mongoose (MongoDB).
+- Backend: Node 22, Express 5 + Mongoose (MongoDB).
 - Frontend: React 19 + Vite 6 + TanStack Query + React Hook Form + Zod, en un monorepo Turborepo.
 - Facturación: FACTURAPI (CFDI 4.0). Pagos: Stripe.
 - Almacenamiento: Google Cloud Storage (PDFs y evidencias).
-- Deploy en Heroku; monorepo orquestado con Turborepo.
+- Despliegue en Heroku; monorepo orquestado con Turborepo.
 
 ## Retos técnicos
 
-- Emisión de CFDI 4.0 de Ingreso (I), Egreso (E) y Pago (P), cancelación con los motivos del SAT, descarga de PDF/XML, certificados FIEL y captura masiva pegando filas desde Excel.
-- Ciclo de cancelación SAT completo, con notificaciones en tiempo real por webhooks firmados + SSE.
-- Transacciones Mongo sobre replica set y backfill idempotente de facturas históricas.
-- Spotlight search transversal y jobs en segundo plano con logs streameados por SSE.
-- Aislamiento real entre organizaciones: llaves cifradas, webhooks y buckets por tenant.
+- Emisión de CFDI 4.0 de Ingreso (I), Egreso (E) y Pago (P), cancelación con los motivos del SAT, descarga de PDF y XML, certificados FIEL y captura masiva pegando filas desde Excel.
+- Ciclo completo de cancelación ante el SAT, con notificaciones en tiempo real por webhooks firmados y SSE.
+- Transacciones de Mongo sobre replica set y backfill idempotente de facturas históricas.
+- Búsqueda tipo Spotlight en toda la plataforma y tareas en segundo plano con logs transmitidos por SSE.
+- Aislamiento real entre organizaciones: llaves cifradas, webhooks y buckets propios para cada una.
 
 ## Resultado
 
 El tiempo de emisión por factura bajó de 13 a 4.5 minutos y los errores fiscales de 12 a 3 por mes, con más del 85 % de las operaciones ya corriendo en la plataforma.
 
-Un SaaS de facturación multi-tenant en producción, donde la misma capa compartida (cliente HTTP, design system, catálogos SAT y tipos Zod) alimenta autenticación, facturación, compras y materialización.
+Un SaaS de facturación multi-tenant en producción, donde la misma capa compartida (cliente HTTP, sistema de diseño, catálogos SAT y tipos Zod) alimenta autenticación, facturación, compras y materialización.

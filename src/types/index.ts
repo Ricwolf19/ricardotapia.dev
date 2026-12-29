@@ -1,4 +1,10 @@
 // ============================================
+// LOCALIZED TEXT
+// ============================================
+/** Visible text in every site language: leaving one out is a type error. */
+export type Localized = { es: string; en: string };
+
+// ============================================
 // PROJECT
 // ============================================
 export type ProjectStatus = "production" | "development" | "archived" | "internal";
@@ -13,20 +19,9 @@ export type ProjectCategory =
   | "portfolio"
   | "game";
 
-export type TechnologyCategory =
-  | "frontend"
-  | "backend"
-  | "database"
-  | "devops"
-  | "mobile"
-  | "game"
-  | "design"
-  | "tooling";
-
 export interface Technology {
   name: string;
   slug: string;
-  category: TechnologyCategory;
   url?: string;
 }
 
@@ -39,6 +34,8 @@ export type StackGroupId =
   | "backend"
   | "database"
   | "devops"
+  | "ai"
+  | "testing"
   | "mobileGames"
   | "tooling";
 
@@ -51,7 +48,7 @@ export interface StackGroup {
 export type ProjectLinkType = "live" | "repo" | "npm" | "docs" | "admin" | "landing";
 
 export interface ProjectLink {
-  label: string;
+  label: Localized;
   url: string;
   type: ProjectLinkType;
   /**
@@ -63,47 +60,40 @@ export interface ProjectLink {
 }
 
 export interface SubApp {
-  name: string;
+  name: Localized;
   slug: string;
-  description: string;
+  description: Localized;
   url?: string;
-  status: "production" | "development";
-  features: string[];
-  thumbnail?: string;
+  features: Localized[];
   /** Monorepo apps are private (account required) unless marked public. */
   public?: boolean;
-}
-
-export type WorkspaceTool = "yarn" | "pnpm" | "npm" | "turbo" | "nx";
-
-export interface ProjectStats {
-  users?: number;
-  downloads?: number;
-  githubStars?: number;
-}
-
-export interface ProjectInfrastructure {
-  deployment: string;
-  ciCd: string;
-  environments: string[];
 }
 
 /** Why a project has no public URL — lets cards say "internal" instead of a generic lock. */
 export type ProjectNoLinkReason = "internal";
 
+/** What Ricardo did on a project, shown near the top of its case study. */
+export interface ProjectContribution {
+  role: Localized;
+  /** Free text that reads the same in both languages, e.g. "2024 – 2026". */
+  period?: string;
+  highlights: Localized[];
+}
+
 export interface Project {
   id: string; // UUID string. Future: Neon PK.
   slug: string; // URL-friendly: "cafe-combate"
-  title: string;
-  tagline: string; // One-liner SEO/meta (es). Translation in src/data/localize.ts
-  description: string; // Short paragraph for cards (es)
+  title: Localized;
+  tagline: Localized; // One-liner for cards, meta description and OG
   status: ProjectStatus;
   visibility: ProjectVisibility;
   category: ProjectCategory;
 
   // Media
-  thumbnail: string; // R2 URL or /images/local
-  ogImage?: string; // /opengraph-image.tsx dynamic
+  /** Cover path: /images/projects/<slug>/cover.{jpg,png}, 16:10. */
+  thumbnail: string;
+  /** true once the cover file exists; until then cards draw a placeholder. */
+  thumbnailReady?: boolean;
   gallery?: string[]; // R2 URLs
 
   // Links
@@ -116,29 +106,17 @@ export interface Project {
   tags: string[];
   technologies: Technology[];
 
-  // Content
-  content?: string; // MDX file path or raw MDX
+  contribution?: ProjectContribution;
 
   /** Set when `links` is empty on purpose; drives the card badge and case-study aside. */
   noLinkReason?: ProjectNoLinkReason;
 
   // Flags
-  featured?: boolean; // Show on Home
   priority?: boolean; // Highlight on /work (priority projects with private access)
-  thumbnailReady?: boolean; // true when a real image exists; otherwise a programmatic placeholder
   loginRequired?: boolean; // Client app: requires an account to view
 
-  // Stats (optional, for future)
-  stats?: ProjectStats;
-
-  // Monorepo (optional)
-  isMonorepo?: boolean;
-  workspaceTool?: WorkspaceTool;
+  /** Monorepo apps, listed on the case study. */
   apps?: SubApp[];
-  infrastructure?: ProjectInfrastructure;
-
-  // Relations (future Neon)
-  experienceId?: string; // FK to Experience
 }
 
 // ============================================
@@ -151,15 +129,15 @@ export interface Experience {
   role: string;
   company: string;
   companyUrl?: string;
-  location: string;
+  location: Localized;
   type: EmploymentType;
   startDate: string; // ISO 8601
   endDate?: string;
   isCurrent: boolean;
-  description: string; // MDX supported (es). Translation in src/data/localize.ts
-  /** Bullet achievements (es). Translation in src/data/localize.ts */
-  highlights?: string[];
-  /** Evidence photo under public/ (alt is es; translation in src/data/localize.ts). */
+  description: Localized;
+  /** Bullet achievements. */
+  highlights?: Localized[];
+  /** Evidence photo under public/. */
   image?: ExperienceImage;
   technologies: Technology[];
   projects?: Project["slug"][]; // Slug references
@@ -167,7 +145,7 @@ export interface Experience {
 
 export interface ExperienceImage {
   src: string;
-  alt: string;
+  alt: Localized;
   /** Intrinsic pixel size, so next/image reserves the box without a layout shift. */
   width: number;
   height: number;
@@ -179,7 +157,7 @@ export interface ExperienceImage {
 export interface Education {
   id: string;
   school: string;
-  degree: string; // Degree name (es). Translation in src/data/localize.ts
+  degree: Localized;
   startDate: string; // ISO 8601
   endDate?: string; // ISO 8601; omit when in progress
   isCurrent: boolean;
@@ -205,8 +183,8 @@ export type CredentialDocType = "degree" | "certificate" | "certification";
 
 export interface Credential {
   id: string;
-  title: string; // es. Translation in src/data/localize.ts
-  issuer: string; // es. Translation in src/data/localize.ts
+  title: Localized;
+  issuer: string; // Proper noun, the same in every language
   docType: CredentialDocType;
   status: CredentialStatus;
   /** Study period (ISO 8601) — degrees, which span years. */
@@ -218,6 +196,10 @@ export interface Credential {
   targetDate?: string;
   /** Issuer's public verification page, rendered as an outbound link. */
   verifyUrl?: string;
+  /** Marks the card as highlighted. Position comes from the list order. */
+  featured?: boolean;
+  /** Card image, 900px wide, under public/credentials/previews/. */
+  preview?: string;
   /** One file = single preview; several = gallery. Omit for upcoming credentials. */
   files?: CredentialFile[];
 }
@@ -230,16 +212,14 @@ export interface SiteConfig {
   title: string;
   description: string;
   url: string;
-  ogImage: string;
   /** Site-root path of the author photo (public/). */
   avatar: string;
   /** Where the author is based: drives the sidebar clock, the OG cards and the Person schema. */
   location: { city: string; countryCode: string; countryName: string; timeZone: string };
   email: string; // ENV: CONTACT_EMAIL
-  whatsappNumber?: string; // ENV: WHATSAPP_NUMBER (international format without +)
-  calendlyUrl?: string;
   locale: "es" | "en";
-  keywords: string[]; // SEO keywords (specialties, stack, name)
+  /** Topics the author works in: the Person schema's `knowsAbout`. */
+  expertise: string[];
   socials: {
     github: string; // ENV: GITHUB_USERNAME
     linkedin?: string;
@@ -250,41 +230,9 @@ export interface SiteConfig {
 // ============================================
 // CONTACT FORM
 // ============================================
-export type ContactSubject = "project" | "consulting" | "collaboration" | "other";
-
-export interface ContactSubmission {
-  id: string; // Future Neon PK
-  name: string;
-  email: string;
-  subject: ContactSubject;
-  message: string;
-  source: "form" | "whatsapp" | "calendly";
-  status: "new" | "read" | "replied";
-  createdAt: string;
-  ipHash?: string; // For rate limiting
-  recaptchaScore?: number;
-}
+export type ContactSubject = "project" | "job" | "consulting" | "collaboration" | "other";
 
 // Typed result of the contact Server Action (Phase 2)
 export type ContactErrorCode = "validation" | "rateLimit" | "recaptcha" | "email" | "unavailable";
 
 export type ContactResult = { success: true } | { success: false; error: ContactErrorCode };
-
-// ============================================
-// PROJECT FRONTMATTER (MDX)
-// ============================================
-export interface ProjectFrontmatter {
-  title: string;
-  slug: string;
-  tagline: string;
-  status: ProjectStatus;
-  visibility: ProjectVisibility;
-  category: ProjectCategory;
-  startDate: string;
-  launchDate?: string;
-  thumbnail: string;
-  gallery?: string[];
-  links?: ProjectLink[];
-  tags?: string[];
-  technologies?: Technology[];
-}

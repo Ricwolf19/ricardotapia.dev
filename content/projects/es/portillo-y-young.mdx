@@ -1,30 +1,18 @@
----
-title: "Portillo y Young"
-slug: "portillo-y-young"
-tagline: "Sitio corporativo multilingüe para Portillo y Young, con portafolio y formularios de contacto."
-status: "production"
-visibility: "public"
-category: "marketing"
-startDate: "2024-11"
-thumbnail: "/images/projects/portillo-y-young-thumb.jpg"
-tags: ["marketing", "multilingual", "nextjs"]
----
-
 ## Contexto
 
-Sitio web corporativo para Portillo y Young. El objetivo fue una presencia profesional, multilingüe, con portafolio de proyectos y captación de contactos.
+Sitio web corporativo para Portillo y Young. El objetivo era una presencia profesional y multilingüe, con portafolio de proyectos y captación de contactos.
 
 ## Arquitectura
 
-Aplicación Next.js con App Router e internacionalización por segmento de ruta: todas las páginas viven bajo `app/[lang]/` (home, about, services, contact y portfolio con detalle `[slug]`). La lógica de formularios se implementa como server action en `actions/forms.ts`.
+Aplicación Next.js con App Router e internacionalización por segmento de ruta: todas las páginas viven bajo `app/[lang]/` (home, about, services, contact y portfolio con página de detalle `[slug]`). La lógica de los formularios se implementa como server action en `actions/forms.ts`.
 
 ## Stack
 
 - Next.js 15 + React 19 + Tailwind CSS + TypeScript.
 - next-safe-action para server actions tipadas.
-- React Hook Form + Zod para validación de formularios.
-- Resend + React Email para correo. reCAPTCHA para protección anti-spam.
+- React Hook Form + Zod para validar formularios.
+- Resend + React Email para correo. reCAPTCHA como protección contra spam.
 
 ## Resultado
 
-Un sitio multilingüe con portafolio navegable por proyecto y formularios de contacto validados y protegidos, listo para crecer en nuevos idiomas gracias al enrutamiento por `[lang]`. [Ver sitio](https://portilloyyoung.com/en).
+Un sitio multilingüe con portafolio navegable por proyecto y formularios de contacto validados y protegidos, listo para sumar idiomas gracias al enrutamiento por `[lang]`. [Ver sitio](https://portilloyyoung.com/en).

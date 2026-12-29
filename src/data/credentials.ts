@@ -45,75 +45,75 @@ export const credentials: Credential[] = [
         fileName: "javascript-hard-parts-v3.pdf",
         mimeType: "application/pdf",
       },
+    ],
+  },
+  {
+    id: "ingenieria",
+    preview: "/credentials/previews/ingenieria.jpg",
+    title: {
+      es: "Ingeniería en Desarrollo y Gestión de Software",
+      en: "B.Eng. in Software Development and Management",
+    },
+    issuer: "Universidad Tecnológica de Chihuahua",
+    docType: "degree",
+    status: "earned",
+    startDate: "2024",
+    endDate: "2026",
+    // The QR on the document.
+    verifyUrl:
+      "https://proyecta.utch.edu.mx/titulo/zP5kIWr%2FnJ%2Boi4m0X9DaforA1sNmkPD0IsF7B%2FTdbyE%3D",
+    files: [
       {
-        id: "ingenieria",
-        preview: "/credentials/previews/ingenieria.jpg",
-        title: {
-          es: "Ingeniería en Desarrollo y Gestión de Software",
-          en: "B.Eng. in Software Development and Management",
-        },
-        issuer: "Universidad Tecnológica de Chihuahua",
-        docType: "degree",
-        status: "earned",
-        startDate: "2024",
-        endDate: "2026",
-        // The QR on the document.
-        verifyUrl:
-          "https://proyecta.utch.edu.mx/titulo/zP5kIWr%2FnJ%2Boi4m0X9DaforA1sNmkPD0IsF7B%2FTdbyE%3D",
-        files: [
-          {
-            url: "/credentials/titulo-ingenieria.pdf",
-            fileName: "titulo-ingenieria.pdf",
-            mimeType: "application/pdf",
-          },
-        ],
+        url: "/credentials/titulo-ingenieria.pdf",
+        fileName: "titulo-ingenieria.pdf",
+        mimeType: "application/pdf",
+      },
+    ],
+  },
+  {
+    id: "tsu",
+    preview: "/credentials/previews/tsu.jpg",
+    title: {
+      es: "TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma",
+      en: "Associate Degree (TSU) in IT, Multiplatform Software Development",
+    },
+    issuer: "Universidad Tecnológica de Chihuahua",
+    docType: "degree",
+    status: "earned",
+    startDate: "2022",
+    endDate: "2024",
+    // The QR on the document.
+    verifyUrl:
+      "https://proyecta.utch.edu.mx/titulo/MU8OeAOBcDhnf%2F4mn8KRtIrA1sNmkPD0IsF7B%2FTdbyE%3D",
+    files: [
+      {
+        url: "/credentials/titulo-tsu.pdf",
+        fileName: "titulo-tsu.pdf",
+        mimeType: "application/pdf",
+      },
+    ],
+  },
+  {
+    id: "fullstack",
+    preview: "/credentials/previews/fullstack.jpg",
+    title: {
+      es: "Diplomado en Programación Full Stack (126 h)",
+      en: "Full-Stack Programming Diploma (126 h)",
+    },
+    issuer: "CENALTEC Chihuahua · Chihuahua IT Cluster",
+    docType: "certificate",
+    status: "earned",
+    issuedDate: "2023-04",
+    files: [
+      {
+        url: "/credentials/full-stack-foundations.jpeg",
+        fileName: "full-stack-foundations.jpeg",
+        mimeType: "image/jpeg",
       },
       {
-        id: "tsu",
-        preview: "/credentials/previews/tsu.jpg",
-        title: {
-          es: "TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma",
-          en: "Associate Degree (TSU) in IT, Multiplatform Software Development",
-        },
-        issuer: "Universidad Tecnológica de Chihuahua",
-        docType: "degree",
-        status: "earned",
-        startDate: "2022",
-        endDate: "2024",
-        // The QR on the document.
-        verifyUrl:
-          "https://proyecta.utch.edu.mx/titulo/MU8OeAOBcDhnf%2F4mn8KRtIrA1sNmkPD0IsF7B%2FTdbyE%3D",
-        files: [
-          {
-            url: "/credentials/titulo-tsu.pdf",
-            fileName: "titulo-tsu.pdf",
-            mimeType: "application/pdf",
-          },
-        ],
-      },
-      {
-        id: "fullstack",
-        preview: "/credentials/previews/fullstack.jpg",
-        title: {
-          es: "Diplomado en Programación Full Stack (126 h)",
-          en: "Full-Stack Programming Diploma (126 h)",
-        },
-        issuer: "CENALTEC Chihuahua · Chihuahua IT Cluster",
-        docType: "certificate",
-        status: "earned",
-        issuedDate: "2023-04",
-        files: [
-          {
-            url: "/credentials/full-stack-foundations.jpeg",
-            fileName: "full-stack-foundations.jpeg",
-            mimeType: "image/jpeg",
-          },
-          {
-            url: "/credentials/full-stack-agradecimiento.jpeg",
-            fileName: "full-stack-agradecimiento.jpeg",
-            mimeType: "image/jpeg",
-          },
-        ],
+        url: "/credentials/full-stack-agradecimiento.jpeg",
+        fileName: "full-stack-agradecimiento.jpeg",
+        mimeType: "image/jpeg",
       },
     ],
   },

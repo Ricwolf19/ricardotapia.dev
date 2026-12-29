@@ -16,10 +16,6 @@ const nextConfig: NextConfig = {
   },
   // Renamed routes keep their old URLs alive. Pinned by src/lib/redirects.test.ts.
   redirects: async () => legacyRedirects,
-  // The WhatsApp widget sits bottom-right; keep the dev indicator on the other side.
-  devIndicators: {
-    position: "bottom-left",
-  },
 };
 
 export default withNextIntl(nextConfig);

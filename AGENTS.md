@@ -19,9 +19,10 @@ Invariants in §7 are not negotiable without flagging them first.
 ## 3. Layout
 
 ```
-content/projects/<locale>/  MDX case-study bodies, one folder per locale
+content/projects/<locale>/  MDX case-study bodies (body only, no frontmatter), one folder per locale
 messages/             next-intl messages: es.json (source of truth), en.json
 src/app/[locale]/     All pages. Locale-prefixed; there is no unprefixed route.
+src/i18n/             next-intl routing, locale detection, pathnames.ts (public URL per locale)
 src/app/*.ts          File-convention SEO assets: sitemap, robots, manifest, OG
 src/app/icon.tsx      Favicon/PWA icons rendered at build time from public/me.jpg
 src/components/
@@ -33,9 +34,10 @@ src/components/
   seo/                JsonLd, Breadcrumbs, GoogleAnalytics
   file-viewer/        Self-contained overlay file/PDF/image viewer
   mdx/                MDX rendering
-src/data/             Static content: projects, experience, education, credentials,
-                      stack (curated groups), nav, site
-src/lib/              seo, schema, og, avatar, redirects, mdx, env, ratelimit…
+src/data/             Static content, both languages inline: experience, education,
+                      credentials, stack (curated groups), sections (the section table), site
+  projects/           The catalog: one file per project; index.ts sets order and selectors
+src/lib/              caseStudy, localize, seo, schema, og, redirects, mdx, env, ratelimit…
 src/types/index.ts    All domain types live here — not beside the data
 ```
 
@@ -55,20 +57,24 @@ src/types/index.ts    All domain types live here — not beside the data
 
 ## 5. Patterns & architecture
 
-| Pattern            | Where                                                          | Guardrail                                                                                                                 |
-| ------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Page metadata      | `pageMetadata(locale, path, meta?)` in `lib/seo.ts`            | Never hand-write `alternates`/`openGraph` on a page; call this                                                            |
-| Structured data    | builders in `lib/schema.ts` → `<JsonLd data={…}/>`             | Reference the Person/WebSite by `@id`, never re-describe them                                                             |
-| OG cards           | `ogImageResponse()` in `lib/og.tsx`                            | All `opengraph-image.tsx` route through it                                                                                |
-| Localized copy     | `es` in `data/*.ts`, `en` override in `data/localize.ts`       | Add English via `localize.ts`, not a second data array                                                                    |
-| Feature flags      | `features` in `lib/env.ts`                                     | Gate every integration; never assume an env var exists                                                                    |
-| Project visibility | `isPublicLink` / `getLiveUrl` in `data/projects.ts`            | Never render `link.url` directly — a link may be private                                                                  |
-| Routes             | `siteNav` in `data/nav.ts`, `STATIC_PATHS` in `app/sitemap.ts` | Adding a route touches both; renaming one adds a `legacyRedirects` entry (`lib/redirects.ts`), all cross-checked by tests |
-| Credentials        | one entry in `data/credentials.ts` (`status`, `files?`)        | Start as `planned`/`in-progress`, flip to `earned` + `files` later; roadmap items live in `data/learning.ts`              |
-| Thumbnails         | `public/images/projects/<slug>/cover.{jpg,png}`                | Set `thumbnailReady` only once the file exists; a test checks                                                             |
+| Pattern            | Where                                                                            | Guardrail                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Page metadata      | `pageMetadata(locale, path, meta?)` in `lib/seo.ts`                              | Never hand-write `alternates`/`openGraph` on a page; call this                                                                    |
+| Structured data    | builders in `lib/schema.ts` → `<JsonLd data={…}/>`                               | Reference the Person/WebSite by `@id`, never re-describe them                                                                     |
+| Search copy        | `sectionMetadata(key, locale)` / `caseStudyCopy` in `lib/sectionCopy.ts`         | Titles and descriptions live in `messages` under `seo`; counts and names come from the data. `sectionCopy.test.ts` pins lengths   |
+| OG cards           | cards as data in `lib/og-pages.ts`, drawn by `ogImageResponse()` (`og.tsx`)      | Every page owns a card in its language with a visual (cover, logos, list, photo), prerendered as JPEG (`og-pages.test.ts`)        |
+| Localized copy     | `Localized` (`{ es, en }`) in `data/`, read with `localize(text, locale)`        | Every visible string is `Localized`; `same("npm")` marks one that reads alike in both                                             |
+| Case study         | `getCaseStudy(slug, locale)` in `lib/caseStudy.ts`                               | The page is layout only; add what it shows here, already localized. Null = no page                                                |
+| New project        | `data/projects/<slug>.ts` + its line in `index.ts` + MDX in every locale         | `contribution` and `gallery` are optional; their sections appear when set                                                         |
+| Feature flags      | `features` in `lib/env.ts`                                                       | Gate every integration; never assume an env var exists                                                                            |
+| Project visibility | `isPublicLink` / `getLiveUrl` in `data/projects`                                 | Never render `link.url` directly — a link may be private                                                                          |
+| Routes             | one entry in `data/sections.ts`; nav, sitemap and `pathnames` derive from it     | A section also needs its folder, messages and a `pageCard` case; renaming one adds a `legacyRedirects` entry (`lib/redirects.ts`) |
+| Credentials        | one entry in `data/credentials.ts` (`status`, `files?`, `preview?`, `featured?`) | Start as `planned`/`in-progress`, flip to `earned` + `files` later; `preview` is a 900px image in `public/credentials/previews/`  |
+| Technology logos   | `TechIcon` + its slug table in `components/sections/TechIcon.tsx`                | No public logo = a neutral pictogram. Usage on `/stack` comes from `techUsage()`, never typed by hand                             |
+| Thumbnails         | `public/images/projects/<slug>/cover.{jpg,png}`, 16:10                           | Set `thumbnailReady` only once the file exists; cards and the case study then show it                                             |
 
-Data flow: `data/*.ts` (static, Spanish) → server component → `localize.ts`
-applies English → HTML. No database, no runtime fetching on any page.
+Data flow: `data/` (static, both languages) → `localize` / `getCaseStudy` →
+server component → HTML. No database, no runtime fetching on any page.
 
 ### SEO invariants
 
@@ -86,8 +92,8 @@ Referenced from `lib/seo.ts`.
    merges `opengraph-image.tsx` into the metadata of the segment that declares
    it, but a deeper segment's own `openGraph` object _replaces_ the parent's,
    image included. So `pageMetadata` restates `images: [defaultOgImage]`.
-   Routes that own an `opengraph-image.tsx` in their own segment (case studies)
-   must **not** spread `defaultOgImage` — theirs is injected afterwards and
+   Routes that own an `opengraph-image.tsx` in their own segment (case studies
+   and every section page) must **not** spread `defaultOgImage` — theirs is injected afterwards and
    would be overwritten by it.
 4. **Sitemap alternates must equal the pages' hreflang.** Both come from
    `hreflangMap()`. Google cross-checks the two and drops the whole language
@@ -95,15 +101,28 @@ Referenced from `lib/seo.ts`.
 5. **`metadataBase` lives in `src/app/layout.tsx`**, not the locale layout, so
    routes outside a locale (global not-found, root OG images) resolve against
    the real domain instead of `localhost:3000`.
-6. Language codes are **language-only** (`es`, `en`), never `es-MX` — regional
+6. **The sitemap's `<lastmod>` is `CONTENT_UPDATED_ON`** (`data/site.ts`), never the
+   build time. Bump it when the content changes.
+7. **A card's address ends in its id** (`/en/opengraph-image/card`). Build it with
+   `ogCardPath()`; without the id it is a 404. `generateStaticParams` spreads
+   `OG_CARD_PARAM`, or the card is drawn on the first request instead of at build.
+8. Language codes are **language-only** (`es`, `en`), never `es-MX` — regional
    codes exclude Spanish speakers outside Mexico. `x-default` points at `es`.
-7. **`pageMetadata` restates `openGraph` and `twitter` in full.** A page-level
+9. **`pageMetadata` restates `openGraph` and `twitter` in full.** A page-level
    object replaces the layout's whole object, so `siteName`, `og:locale`,
    `og:type`, `twitter:card` and the Twitter title would otherwise vanish.
    Routes with their own card pass `ownImage: true` so Next injects theirs.
-8. **No `getTranslations` inside `generateImageMetadata`.** It runs while Next
-   resolves a page's metadata, outside next-intl's request scope; a throw there
-   silently drops every `<meta>` on every page. Read `messages/*.json` directly.
+10. **No `getTranslations` inside `generateImageMetadata`.** It runs while Next
+    resolves a page's metadata, outside next-intl's request scope; a throw there
+    silently drops every `<meta>` on every page. Read `messages/*.json` directly.
+11. **Spanish URLs are Spanish** (`/es/proyectos`, `/en/projects`). Folders keep the
+    internal English name; `src/i18n/pathnames.ts` maps it per locale and
+    `localePath`/`localeUrl` apply it, so canonicals, hreflang, sitemap and JSON-LD
+    all read one table. Links name the internal route: `href="/projects"` or
+    `{ pathname: "/projects/[slug]", params: { slug } }`. OG/Twitter images stay
+    under the internal path (`/es/projects/opengraph-image/card`), so a
+    `legacyRedirects` source must never match them (`redirects.test.ts`).
+    `alternateLinks` is off: the HTML tags are the only hreflang source.
 
 ### Environment & feature flags
 
@@ -135,10 +154,11 @@ Bodies live in `content/projects/<locale>/<slug>.mdx` — one directory per loca
 so adding a language is adding a folder. `getProjectContent(slug, locale)` falls
 back to the default locale when a translation is missing and reports which locale
 it actually read, so the page can set `lang` on the prose and avoid telling a
-crawler that Spanish text is English.
+crawler that Spanish text is English. `getCaseStudy` throws, failing the build,
+when a public project has no body in any locale.
 
-They are compiled server-side with `next-mdx-remote/serialize`, then evaluated on
-the client by `MdxContent` via `new Function` against the matching JSX runtime.
+`MdxBody` compiles them server-side with `next-mdx-remote/serialize`; they are then
+evaluated on the client by `MdxContent` via `new Function` against the matching JSX runtime.
 
 Neither of the package's own paths works here: the RSC `compileMDX` produces
 elements Next 15's dev error serializer cannot stringify, and the client
@@ -167,15 +187,21 @@ pinned version number.
 - Comments explain **why**, not what. Shared components get a 1–2 line doc
   comment so they get reused instead of reinvented.
 - User-facing strings come from `messages/*.json` — including `aria-label`s.
+- One page column: `Container` is the same width and gutter on every page, so the
+  left edge never moves between routes; prose limits its own measure (`max-w-2xl`).
+  `--gutter` and `--sidebar-width` in `globals.css` are the only sources for those.
 - Colors come from the CSS-var tokens in `src/styles/globals.css`, not raw
-  Tailwind palette classes. Exception: `lib/og.tsx` and the `file-viewer`
-  overlay, which render outside the cascade.
+  Tailwind palette classes. Exceptions: `lib/og.tsx` and the `file-viewer`
+  overlay, which render outside the cascade, and the brand colours in `TechIcon`.
+- Accessibility: keep heading levels in order, the global focus ring in `globals.css`, text at
+  4.5:1 in both themes and targets of 24px or more.
+- No phone number anywhere on the site, including the CV PDFs in `public/`.
 
 ## 7. Invariants (do not break without flagging)
 
 | Rule                               | Why                                                                                                                                                                                                                 | Instead                                                                          |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Spanish is the source of truth     | `data/*.ts` holds `es`; `localize.ts` holds the `en` override (projects, experience, credentials)                                                                                                                   | Add English in `localize.ts`                                                     |
+| Spanish is the source of truth     | Spanish is written first; the `Localized` type makes a missing English string a compile error                                                                                                                       | Add both languages in `data/`                                                    |
 | Case studies exist in every locale | `content/projects/<locale>/<slug>.mdx`; `src/lib/mdx.test.ts` asserts parity                                                                                                                                        | Add the file in every locale folder, or the page falls back and is marked `lang` |
 | Every route is locale-prefixed     | `localePrefix: "always"`; an unprefixed URL 307s to the visitor's language: `NEXT_LOCALE` cookie → `Accept-Language` → `en` (`src/middleware.ts`). `es` stays `defaultLocale` for `x-default` and content fallbacks | Never add a route outside `[locale]` except file-convention assets               |
 | Internal projects never get a page | `status: "internal"` is excluded from `workProjects`, and so from routes and sitemap                                                                                                                                | Filter through `workProjects` / `projectSlugs`                                   |
@@ -185,8 +211,8 @@ pinned version number.
 ## 8. Anti-patterns
 
 - Hand-writing `alternates` or `openGraph` on a page instead of `pageMetadata`.
-- Adding a page without adding its path to `STATIC_PATHS` in `src/app/sitemap.ts`
-  and to `siteNav` in `src/data/nav.ts`.
+- Adding a section to the nav, sitemap or `pathnames` by hand instead of `data/sections.ts`.
+- Passing a Spanish string to `same()` to silence the missing-translation error.
 - Renaming a route without a `legacyRedirects` entry (308) in `src/lib/redirects.ts`.
 - Serving the icons from static files in `public/`: `src/app/icon.tsx` generates
   them from the photo, and `src/middleware.ts` must keep `icon|apple-icon` excluded

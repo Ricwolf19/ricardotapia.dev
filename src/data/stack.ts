@@ -66,7 +66,20 @@ export const stackGroups: StackGroup[] = [
   },
   {
     id: "ai",
-    technologies: techList("claudeCode", "agentSkills", "llmApis", "toolCalling"),
+    technologies: techList(
+      "claudeCode",
+      "claudeDesktop",
+      "chatgpt",
+      "gemini",
+      "kimi",
+      "kimiCode",
+      "minimax",
+      "windsurf",
+      "orca",
+      "agentSkills",
+      "llmApis",
+      "toolCalling",
+    ),
   },
   {
     id: "testing",
@@ -86,6 +99,7 @@ export const stackGroups: StackGroup[] = [
       "docker",
       "githubActions",
       "sentry",
+      "onePassword",
     ),
   },
   {
@@ -102,6 +116,10 @@ export const stackGroups: StackGroup[] = [
       "excalidraw",
       "yjs",
     ),
+  },
+  {
+    id: "workflow",
+    technologies: techList("obsidian", "herdr", "zen", "raycast", "rectangle"),
   },
 ];
 

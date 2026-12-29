@@ -20,9 +20,9 @@ export const fill = (template: string, values: Record<string, string | number>):
 const list = (locale: string, items: string[]): string =>
   new Intl.ListFormat(locale, { type: "conjunction" }).format(items);
 
-/** How many technologies /stack shows. */
+/** How many technologies /stack shows; the desktop apps I work with are not counted as such. */
 export const technologyCount = new Set(
-  stackGroups.flatMap((g) => g.technologies.map((t) => t.slug)),
+  stackGroups.filter((g) => g.id !== "workflow").flatMap((g) => g.technologies.map((t) => t.slug)),
 ).size;
 
 /** The facts a description may name, read from the data so the copy follows it. */

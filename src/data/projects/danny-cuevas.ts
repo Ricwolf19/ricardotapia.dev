@@ -47,5 +47,6 @@ export const dannyCuevas: Project = {
     "backblaze",
     "resend",
     "githubActions",
+    "onePassword",
   ),
 };

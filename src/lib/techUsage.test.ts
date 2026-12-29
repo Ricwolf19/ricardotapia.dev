@@ -44,4 +44,10 @@ describe("techUsage", () => {
   it("credits a company with what its projects use", () => {
     expect(techUsage("backblaze", "en").companies).toEqual(["PibyteLabs"]);
   });
+
+  it("counts 1Password as part of the stack: the repos inject their secrets with it", () => {
+    const { projects, companies } = techUsage("1password", "en");
+    expect(projects.map((p) => p.slug)).toContain("facturalandia");
+    expect(companies).toEqual(["CorpFiscal", "PibyteLabs"]);
+  });
 });

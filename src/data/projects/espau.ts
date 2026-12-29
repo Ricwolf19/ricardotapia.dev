@@ -48,5 +48,6 @@ export const espau: Project = {
     "authjs",
     "vercel",
     "githubActions",
+    "onePassword",
   ),
 };

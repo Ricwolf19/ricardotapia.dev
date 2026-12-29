@@ -16,11 +16,12 @@ export const StackGroups = async () => {
         labels={{
           usedIn: t("usedIn"),
           officialSite: t("officialSite"),
-          noProjects: t("noProjects"),
         }}
         groups={stackGroups.map((group) => ({
           id: group.id,
           label: t(`groups.${group.id}`),
+          // An assistant or a desktop app belongs to the way of working, not to a project.
+          unused: t(group.id === "ai" || group.id === "workflow" ? "partOfWork" : "noProjects"),
           items: group.technologies.map((tech) => ({
             slug: tech.slug,
             name: tech.name,

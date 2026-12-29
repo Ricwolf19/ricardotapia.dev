@@ -83,6 +83,7 @@ export const corporativoFiscal: Project = {
     "turborepo",
     "heroku",
     "githubActions",
+    "onePassword",
   ),
   apps: [
     {

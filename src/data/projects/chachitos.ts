@@ -35,5 +35,5 @@ export const chachitos: Project = {
   },
   startDate: "2024-05",
   tags: ["marketing", "nextjs", "google-maps", "tailwind"],
-  technologies: techList("next", "react", "typescript", "tailwind", "resend"),
+  technologies: techList("next", "react", "typescript", "tailwind", "resend", "onePassword"),
 };

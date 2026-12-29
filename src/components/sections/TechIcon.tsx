@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import {
+  AppWindow,
   Bot,
   Braces,
   Cable,
@@ -7,13 +8,16 @@ import {
   FileCode2,
   KeyRound,
   Layers,
+  Network,
   Server,
   Sparkles,
+  SquareTerminal,
   Wrench,
 } from "lucide-react";
 import { DiMsqlServer } from "react-icons/di";
 import { FaAws, FaJava } from "react-icons/fa6";
 import {
+  Si1Password,
   SiAngular,
   SiBackblaze,
   SiBetterauth,
@@ -30,6 +34,7 @@ import {
   SiFlutter,
   SiGithubactions,
   SiGooglecloud,
+  SiGooglegemini,
   SiHeroku,
   SiJest,
   SiMongodb,
@@ -37,11 +42,14 @@ import {
   SiMysql,
   SiNextdotjs,
   SiNodedotjs,
+  SiObsidian,
+  SiOpenai,
   SiPaypal,
   SiPosthog,
   SiPostgresql,
   SiPrisma,
   SiRadixui,
+  SiRaycast,
   SiReact,
   SiReacthookform,
   SiReactquery,
@@ -60,6 +68,8 @@ import {
   SiVercel,
   SiVite,
   SiVitest,
+  SiWindsurf,
+  SiZenbrowser,
   SiZod,
 } from "react-icons/si";
 import { TbBrandCSharp, TbBrandPowershell } from "react-icons/tb";
@@ -128,7 +138,21 @@ const MARKS: Record<string, Mark> = {
   posthog: { Icon: SiPosthog },
   powershell: { Icon: TbBrandPowershell, color: "#5391fe" },
   excalidraw: { Icon: SiExcalidraw, color: "#7b75e0" },
+  "claude-desktop": { Icon: SiClaude, color: "#d97757" },
+  chatgpt: { Icon: SiOpenai },
+  gemini: { Icon: SiGooglegemini, color: "#5b7fe8" },
+  windsurf: { Icon: SiWindsurf },
+  "1password": { Icon: Si1Password, color: "#3b7de0" },
+  obsidian: { Icon: SiObsidian, color: "#8b5cf6" },
+  "zen-browser": { Icon: SiZenbrowser },
+  raycast: { Icon: SiRaycast, color: "#ff6363" },
   // No public mark: neutral pictograms.
+  kimi: { Icon: Bot },
+  "kimi-code": { Icon: SquareTerminal },
+  minimax: { Icon: Bot },
+  orca: { Icon: Network },
+  herdr: { Icon: SquareTerminal },
+  rectangle: { Icon: AppWindow },
   facturapi: { Icon: FileCode2 },
   authjs: { Icon: KeyRound },
   zustand: { Icon: Layers },

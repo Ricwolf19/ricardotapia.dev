@@ -83,5 +83,6 @@ export const facturalandia: Project = {
     "turborepo",
     "heroku",
     "githubActions",
+    "onePassword",
   ),
 };

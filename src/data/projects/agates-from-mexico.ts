@@ -57,5 +57,6 @@ export const agatesFromMexico: Project = {
     "sentry",
     "vercel",
     "githubActions",
+    "onePassword",
   ),
 };

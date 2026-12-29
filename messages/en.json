@@ -151,12 +151,14 @@
       "testing": "Testing and E2E",
       "devops": "DevOps and cloud",
       "mobileGames": "Mobile and games",
-      "tooling": "Tooling"
+      "tooling": "Tooling",
+      "workflow": "Everyday tools"
     },
     "hint": "Choose a technology to see where I used it.",
     "usedIn": "Used in",
     "officialSite": "Official website",
-    "noProjects": "Used at work or in study, outside the projects shown here."
+    "noProjects": "Used at work or in study, outside the projects shown here.",
+    "partOfWork": "Part of how I work, not of a single project."
   },
   "now": {
     "title": "Now",

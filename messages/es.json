@@ -151,12 +151,14 @@
       "testing": "Pruebas y E2E",
       "devops": "DevOps y nube",
       "mobileGames": "Móvil y videojuegos",
-      "tooling": "Herramientas"
+      "tooling": "Herramientas",
+      "workflow": "Herramientas del día a día"
     },
     "hint": "Elige una tecnología para ver dónde la he usado.",
     "usedIn": "Usada en",
     "officialSite": "Sitio oficial",
-    "noProjects": "La usé en el trabajo o estudiando, fuera de los proyectos que muestro aquí."
+    "noProjects": "La usé en el trabajo o estudiando, fuera de los proyectos que muestro aquí.",
+    "partOfWork": "Parte de mi forma de trabajar, no de un proyecto concreto."
   },
   "now": {
     "title": "Ahora",

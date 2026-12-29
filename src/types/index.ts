@@ -37,7 +37,8 @@ export type StackGroupId =
   | "ai"
   | "testing"
   | "mobileGames"
-  | "tooling";
+  | "tooling"
+  | "workflow";
 
 export interface StackGroup {
   id: StackGroupId;

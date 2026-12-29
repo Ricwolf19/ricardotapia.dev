@@ -46,5 +46,6 @@ export const increscendo: Project = {
     "authjs",
     "backblaze",
     "resend",
+    "onePassword",
   ),
 };

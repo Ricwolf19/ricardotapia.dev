@@ -17,8 +17,9 @@ interface StackItem {
 }
 
 interface StackExplorerProps {
-  groups: { id: string; label: string; items: StackItem[] }[];
-  labels: { usedIn: string; officialSite: string; noProjects: string };
+  /** `unused` is what a technology with no project or company behind it says. */
+  groups: { id: string; label: string; unused: string; items: StackItem[] }[];
+  labels: { usedIn: string; officialSite: string };
 }
 
 /**
@@ -86,7 +87,7 @@ export const StackExplorer = ({ groups, labels }: StackExplorerProps) => {
                     )}
                   </h3>
                   {open.usage.projects.length === 0 && open.usage.companies.length === 0 && (
-                    <p className="text-foreground-muted mt-2 text-sm">{labels.noProjects}</p>
+                    <p className="text-foreground-muted mt-2 text-sm">{group.unused}</p>
                   )}
                   {open.usage.projects.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">

@@ -150,6 +150,7 @@ export const tech = {
   mmkv: { name: "MMKV", slug: "mmkv", url: "https://github.com/margelo/react-native-mmkv" },
 
   // devops
+  onePassword: { name: "1Password", slug: "1password", url: "https://1password.com" },
   backblaze: {
     name: "Backblaze B2",
     slug: "backblaze",
@@ -176,6 +177,18 @@ export const tech = {
     slug: "claude-code",
     url: "https://claude.com/product/claude-code",
   },
+  claudeDesktop: {
+    name: "Claude Desktop",
+    slug: "claude-desktop",
+    url: "https://claude.com/download",
+  },
+  chatgpt: { name: "ChatGPT", slug: "chatgpt", url: "https://chatgpt.com" },
+  gemini: { name: "Gemini", slug: "gemini", url: "https://gemini.google.com" },
+  kimi: { name: "Kimi", slug: "kimi", url: "https://www.kimi.com" },
+  kimiCode: { name: "Kimi Code CLI", slug: "kimi-code", url: "https://www.kimi.com/code" },
+  minimax: { name: "MiniMax", slug: "minimax", url: "https://www.minimax.io" },
+  windsurf: { name: "Windsurf", slug: "windsurf", url: "https://windsurf.com" },
+  orca: { name: "Orca", slug: "orca", url: "https://github.com/stablyai/orca" },
   llmApis: {
     name: "LLM APIs",
     slug: "llm-apis",
@@ -189,6 +202,13 @@ export const tech = {
   radix: { name: "Radix UI", slug: "radix-ui", url: "https://www.radix-ui.com" },
   prisma: { name: "Prisma", slug: "prisma", url: "https://www.prisma.io" },
   agentSkills: { name: "Agent Skills", slug: "agent-skills", url: "https://agentskills.io" },
+
+  // daily tools
+  obsidian: { name: "Obsidian", slug: "obsidian", url: "https://obsidian.md" },
+  zen: { name: "Zen Browser", slug: "zen-browser", url: "https://zen-browser.app" },
+  herdr: { name: "Herdr", slug: "herdr", url: "https://herdr.dev" },
+  raycast: { name: "Raycast", slug: "raycast", url: "https://www.raycast.com" },
+  rectangle: { name: "Rectangle", slug: "rectangle", url: "https://rectangleapp.com" },
 
   // mobile & games
   flutter: { name: "Flutter", slug: "flutter", url: "https://flutter.dev" },
